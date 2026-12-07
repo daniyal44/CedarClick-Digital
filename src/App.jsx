@@ -23,6 +23,7 @@ import SEOMarketingPage from './pages/SEOMarketingPage'
 import ContentCreationPage from './pages/ContentCreationPage'
 import CyberSecurityPage from './pages/CyberSecurityPage'
 import QualityAssurancePage from './pages/QualityAssurancePage'
+import from '/public/google1ab7400cf65ca469.html'
 
 function App() {
   return (
@@ -52,10 +53,11 @@ function App() {
           <Route path="/uxdesign" element={<UXDesign />} />
           <Route path="/digitalmarket" element={<DigitalMarketingPage />} />
           <Route path="/workpage" element={<WorkPage />} />
+          <Route path="/google1ab7400cf65ca469.html" element={<google1ab7400cf65ca469.html />} />
         </Routes>
       </BrowserRouter>
     </div>
   )
 }
 
-export default App
+export default App

@@ -4,6 +4,18 @@ echo ============================================================
 echo  Cedar Click - deploy to https://cedarclick.netlify.app
 echo ============================================================
 echo.
+echo IMPORTANT: close any window running "npm run dev".
+echo Windows blocks the deploy while the .next folder is in use.
+echo.
+
+echo Closing stray Node processes that may lock the .next folder...
+taskkill /F /IM node.exe >nul 2>&1
+echo.
+
+echo Cleaning old build output...
+if exist ".next" rmdir /s /q ".next" 2>nul
+if exist ".netlify\.next" rmdir /s /q ".netlify\.next" 2>nul
+if exist ".netlify\static" rmdir /s /q ".netlify\static" 2>nul
 
 echo Running production build...
 call npm run build
@@ -42,6 +54,11 @@ goto end
 :deploy_failed
 echo.
 echo ERROR: Netlify deploy failed. See the message above.
+echo If it still says "Failed publishing static content":
+echo   1. Restart Windows, then run this script again before opening
+echo      anything else (Windows file locks are released on restart).
+echo   2. Or use the Netlify Git build instead - it runs on Linux and
+echo      does not have this problem.
 goto end
 
 :end
