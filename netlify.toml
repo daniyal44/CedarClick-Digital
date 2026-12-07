@@ -1,0 +1,13 @@
+# Netlify build configuration for the Next.js (Pages Router) site.
+# The official Next.js runtime is required so that `public/` files
+# (including google1ab7400cf65ca469.html for Search Console) and
+# server-rendered routes are served from the site root.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
