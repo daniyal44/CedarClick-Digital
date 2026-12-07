@@ -25,7 +25,7 @@ export default function LegalPage({ title, seoTitle, summary, updated, sections 
               </div>
               <div className="flex justify-between gap-4 border-b border-line pb-3">
                 <dt className="text-xs text-muted">Applies to</dt>
-                <dd className="text-sm font-semibold text-ink">cedarclick.com</dd>
+                <dd className="text-sm font-semibold text-ink">{site.url.replace(/^https?:\/\//, '')}</dd>
               </div>
               <div className="flex justify-between gap-4">
                 <dt className="text-xs text-muted">Questions</dt>

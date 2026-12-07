@@ -6,6 +6,7 @@ import CTASection from '../components/CTASection'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { faqs, processSteps } from '../data/site'
+import { photos } from '../data/images'
 
 const habits = [
   {
@@ -46,6 +47,7 @@ export default function ProcessPage() {
         title="A growth process you can see through."
         description="Most marketing stress comes from uncertainty, not hard work. Our process is designed to make progress visible and decisions explicit from the first week."
         breadcrumbs={[{ label: 'Process' }]}
+        image={photos.workshop}
         actions={
           <Link href="/contact" className="btn btn-primary">
             Book a strategy call

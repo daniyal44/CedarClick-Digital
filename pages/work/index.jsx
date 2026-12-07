@@ -8,6 +8,7 @@ import ProjectCard from '../../components/ProjectCard'
 import CTASection from '../../components/CTASection'
 import { Reveal, SectionHeading } from '../../components/ui'
 import { projectCategories, projects } from '../../data/projects'
+import { photos } from '../../data/images'
 
 const categories = ['All', ...projectCategories]
 
@@ -41,6 +42,7 @@ export default function WorkPage() {
         title="Engagement models, not invented results."
         description="We publish verified case studies only with written client permission. Until then, this page shows how we structure the work: the problem, the approach and exactly how success is measured."
         breadcrumbs={[{ label: 'Work' }]}
+        image={photos.dashboard}
         actions={
           <Link href="/contact" className="btn btn-primary">
             Request references

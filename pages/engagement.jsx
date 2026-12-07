@@ -6,6 +6,7 @@ import CTASection from '../components/CTASection'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { faqs } from '../data/site'
+import { photos } from '../data/images'
 
 const models = [
   {
@@ -94,6 +95,7 @@ export default function EngagementPage() {
         title="Scope first. Price second."
         description="We do not publish a price list because a fixed number before diagnosis would be either wrong or dishonest. Instead, we scope the outcome, agree the plan and give you a clear written investment figure before any work begins."
         breadcrumbs={[{ label: 'Engagement' }]}
+        image={photos.desk}
         actions={
           <>
             <Link href="/contact" className="btn btn-primary">

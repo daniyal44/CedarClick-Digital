@@ -3,10 +3,12 @@ import { ArrowUpRight, Check, Clock3 } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHero from '../components/PageHero'
 import LeadForm from '../components/LeadForm'
+import CoverImage from '../components/CoverImage'
 import CTASection from '../components/CTASection'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { faqs, site } from '../data/site'
+import { photos } from '../data/images'
 
 const expectations = [
   'A 30–45 minute conversation with a practice lead, not a salesperson.',
@@ -102,6 +104,13 @@ export default function ConsultationPage() {
                       instead.
                     </p>
                   </div>
+
+                  <CoverImage
+                    src={photos.office.src}
+                    alt={photos.office.alt}
+                    className="aspect-[4/3] rounded-3xl border border-line"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
                 </div>
               </Reveal>
             </div>

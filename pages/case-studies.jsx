@@ -4,6 +4,7 @@ import Seo from '../components/Seo'
 import PageHero from '../components/PageHero'
 import CTASection from '../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
+import { photos } from '../data/images'
 
 const criteria = [
   'Written client permission and approval of every fact and quote.',
@@ -26,6 +27,7 @@ export default function CaseStudiesPage() {
         title="Verified proof only."
         description="We do not publish invented client names, logos, quotes or results. This page explains the standard a Cedar Click case study must meet before it appears on the site."
         breadcrumbs={[{ label: 'Case studies' }]}
+        image={photos.professional}
         actions={
           <>
             <Link href="/work" className="btn btn-primary">

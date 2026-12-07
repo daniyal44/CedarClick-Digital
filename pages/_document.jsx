@@ -8,6 +8,9 @@ export default function AppDocument() {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="alternate icon" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="application-name" content="Cedar Click" />
+        <meta name="apple-mobile-web-app-title" content="Cedar Click" />
         <meta name="theme-color" content="#F8F6F0" />
         <meta name="format-detection" content="telephone=no" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

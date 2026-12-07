@@ -3,9 +3,11 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHero from '../components/PageHero'
 import ServiceIcon from '../components/ServiceIcon'
+import { PhotoStrip } from '../components/CoverImage'
 import CTASection from '../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { practices, principles, values } from '../data/site'
+import { photos } from '../data/images'
 import { tone as getTone } from '../components/tones'
 
 export default function TeamPage() {
@@ -50,6 +52,20 @@ export default function TeamPage() {
           </div>
         }
       />
+
+      <section className="section border-b border-line bg-white">
+        <div className="shell">
+          <Reveal>
+            <PhotoStrip
+              images={[
+                { ...photos.teamMeeting, caption: 'Practice leads in a working session' },
+                { ...photos.whiteboard, caption: 'Plans made visible' },
+                { ...photos.analytics, caption: 'Measurement owned by the team doing the work' },
+              ]}
+            />
+          </Reveal>
+        </div>
+      </section>
 
       <section className="section">
         <div className="shell">

@@ -4,6 +4,7 @@ import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
 import CTASection from '../../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../../components/ui'
+import { photos } from '../../data/images'
 
 const standards = [
   'We name the original source for time-sensitive claims and link to official documentation where possible.',
@@ -27,6 +28,7 @@ export default function EditorialAuthorPage() {
         title="Cedar Click Editorial"
         description="Our blog and articles are written and reviewed by the Cedar Click editorial team. We do not publish invented author biographies or expert credentials."
         breadcrumbs={[{ label: 'About', href: '/about' }, { label: 'Cedar Click Editorial' }]}
+        image={photos.notes}
         aside={
           <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Editorial contact</p>

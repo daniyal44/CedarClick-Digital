@@ -206,12 +206,17 @@ const iconMap = {
  * Tinted: <ServiceIcon name="search" className="text-brand-600" />
  * Hover: <ServiceIcon name="search" className="h-5 w-5 hover:text-brand-700 transition-colors" />
  */
-export default function ServiceIcon({ name, className = 'h-5 w-5', strokeWidth = 1.7, color, style }) {
+export default function ServiceIcon({ name, className = 'h-5 w-5', strokeWidth = 1.7, color, style, ...rest }) {
   const Icon = iconMap[name] || Sparkles
-  const baseProps = { className: `h-5 w-5 ${className}`, strokeWidth, ariaHidden: true, ...style }
-  const tintedProps = color ? { className: `${className} ${color}` } : null
   return (
-    <Icon {...baseProps} {...tintedProps} />
+    <Icon
+      className={color ? `${className} ${color}` : className}
+      strokeWidth={strokeWidth}
+      aria-hidden="true"
+      focusable="false"
+      style={style}
+      {...rest}
+    />
   )
 }
 

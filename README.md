@@ -1,167 +1,233 @@
 # Cedar Click — Digital Marketing Agency
 
-A complete, international digital marketing agency website for **Cedar Click**, built on the existing **Next.js (Pages Router)** project.
+A production website for **Cedar Click**, a remote-first digital marketing agency. Built on **Next.js (Pages Router)**, React, Tailwind CSS and `next/image` photography.
 
-The site presents **169 distinct services** across 12 categories, with a dedicated SEO / AEO / GEO visibility practice, separate **Blog** and **Articles** sections, industry guides, legal/editorial policies, and an honest proof policy: **no invented client names, logos, testimonials, results or author credentials.**
-
----
-
-## 1. Repository audit summary
-
-The existing project was a Next.js Pages Router site for a product/design studio. It included a working design system, service detail pages, blog-style insights, case studies, legal pages and a Windows GitHub helper script.
-
-Key issues found and corrected:
-
-- Branding and content were for a different agency.
-- The site was positioned around one city and contained an unverified phone/address.
-- It contained invented testimonials, client names, team biographies, performance results and author credentials.
-- Prices and budget ranges were published. These are now removed; pricing is scoped per engagement.
-- Blog and articles were combined under one `/insights` section.
-- There was no industry architecture, consultation page, free-audit page or editorial/legal policy set.
-- The GitHub script used `git add .`, `git push origin main` and unconditional success messages.
-- Lucide icon names had been updated upstream; several imports needed correcting.
-- The site had no environment-driven analytics or honest form submission behaviour.
-
-The framework, design language and working components were preserved rather than rebuilt from scratch.
+- **169 services** across 12 categories, each with its own detail page.
+- Separate **Blog** (`/blog`) and **Articles** (`/articles`) sections with category and tag archives.
+- **12 industry guides**, **6 engagement models**, **128+ glossary terms**, editorial and legal policies.
+- Real editorial photography, a consistent Lucide icon system, structured data, and an honest proof policy: **no invented clients, testimonials, results or author credentials.**
 
 ---
 
-## 2. Website architecture
+## Contents
 
-**Main pages**
+1. [Stack](#1-stack)
+2. [Getting started](#2-getting-started)
+3. [Scripts](#3-scripts)
+4. [Site architecture](#4-site-architecture)
+5. [Content model](#5-content-model)
+6. [Photography and iconography](#6-photography-and-iconography)
+7. [SEO, AEO, GEO and Search Console](#7-seo-aeo-geo-and-search-console)
+8. [Forms, analytics and privacy](#8-forms-analytics-and-privacy)
+9. [Quality checks](#9-quality-checks)
+10. [Deployment](#10-deployment)
+11. [Domain and launch checklist](#11-domain-and-launch-checklist)
+12. [GitHub automation](#12-github-automation)
+13. [Project structure](#13-project-structure)
+14. [Testing status](#14-testing-status)
+15. [Legacy files](#15-legacy-files)
+
+---
+
+## 1. Stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | Next.js 16 — Pages Router (`pageExtensions: ['jsx']`) |
+| UI | React 19, Tailwind CSS 3 with a custom palette in `tailwind.config.js` |
+| Type | Manrope (body), Sora (display), JetBrains Mono (labels) via Google Fonts |
+| Icons | `lucide-react`, routed through `components/ServiceIcon.jsx` |
+| Photography | `next/image` with Unsplash CDN images registered in `data/images.js` |
+| Analytics | Optional GA4 / GTM / Plausible (`components/Analytics.jsx`) |
+| Hosting | Netlify (Next.js runtime) — Vercel and Node hosting also supported |
+
+The design language is warm cream, deep cedar green and amber, with editorial spacing, visible focus states and reduced-motion-safe reveal animations.
+
+---
+
+## 2. Getting started
+
+Requires **Node.js 20.9 or newer**.
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+On Windows you can also double-click `start.bat`. On Git Bash, Linux or macOS run `bash start.sh`.
+
+---
+
+## 3. Scripts
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint across the project |
+| `npm run check:links` | Audit internal routes, data references and icon keys |
+| `npm run check:links:external` | The same audit plus HTTP checks for external links and photo URLs |
+
+The link audit is dependency-free (`scripts/check-links.mjs`) and exits non-zero when something is broken, so it can run in CI.
+
+---
+
+## 4. Site architecture
+
+**Core**
 
 - `/` — Home
 - `/about` — About
 - `/why-cedar-click` — Why Cedar Click
-- `/services` — All services (search, category filters, A–Z index)
-- `/services/category/[slug]` — 12 service category pages
-- `/services/[slug]` — 169 service detail pages
-- `/industries` — Industries hub
-- `/industries/[slug]` — 12 industry guides
-- `/work` — Engagement models (illustrative, not client results)
-- `/case-studies` — Case-study publication policy
-- `/process` — Process
 - `/team` — Practice areas
+- `/process` — Process
+- `/engagement` — Scoping and engagement models
+- `/work` — Engagement models (illustrative, not client results)
+- `/work/[slug]` — Engagement-model detail
+- `/case-studies` — Case-study publication policy
 - `/testimonials` — Client experience standards
-- `/blog` — Blog
-- `/blog/[slug]` — Blog posts
-- `/blog/category/[slug]` — Blog categories
-- `/blog/tag/[slug]` — Blog tags
-- `/articles` — Articles
-- `/articles/[slug]` — In-depth articles with further reading
-- `/articles/category/[slug]` — Article categories
-- `/articles/tag/[slug]` — Article tags
-- `/authors/cedar-click` — Editorial team and standards
-- `/glossary` — A–Z digital marketing glossary
-- `/consultation` — Request a consultation
-- `/website-audit` — Free website audit request
-- `/engagement` — Scoping and engagement models (no public prices)
 - `/faq` — FAQ
 - `/contact` — Contact
-- `/careers` — How we hire and role profiles
+- `/consultation` — Request a consultation
+- `/website-audit` — Free website audit request
+
+**Services**
+
+- `/services` — Full catalogue with search, category filters and A–Z index
+- `/services/[slug]` — 169 service detail pages
+- `/services/category/[slug]` — 12 category pages
+
+**Industries**
+
+- `/industries` — Industry hub
+- `/industries/[slug]` — 12 sector guides
+
+**Editorial**
+
+- `/blog`, `/blog/[slug]`, `/blog/category/[slug]`, `/blog/tag/[slug]`
+- `/articles`, `/articles/[slug]`, `/articles/category/[slug]`, `/articles/tag/[slug]`
+- `/authors/cedar-click` — Editorial team and standards
+- `/glossary` — A–Z glossary
+
+**Careers**
+
+- `/careers` — How the agency hires and the role-profile index
 - `/careers/[slug]` — Role profiles (not advertised vacancies)
-- `/sitemap` — Human-readable sitemap
-- `/sitemap.xml` — Sitemap index → `/sitemap-index.xml`
+
+**Policies and utilities**
+
 - `/privacy`, `/terms`, `/cookie-policy`, `/disclaimer`, `/accessibility`, `/editorial-policy`, `/content-corrections`
+- `/sitemap` — human-readable sitemap
+- `/sitemap.xml` — static sitemap index → `/sitemap-index.xml` (server-rendered)
 - `/404`
-
-**Search visibility architecture**
-
-- `/services/seo`
-- `/services/answer-engine-optimization`
-- `/services/generative-engine-optimization`
-- Plus dedicated subservices including technical SEO, local SEO, enterprise SEO, WordPress/Shopify/SaaS SEO, migration SEO, image/video/YouTube SEO, Search Console optimisation, SEO monitoring, featured-snippet/PAA/voice/FAQ optimisation, entity SEO, AI answer visibility audits, ChatGPT/Google AI Overviews/Gemini/Perplexity visibility, AI citation work, brand-entity work, topical authority, generative-search audits and AI brand-mention monitoring.
+- Legacy URLs (`/portfolio`, `/pricing`, `/insights`, old service slugs, old work slugs) redirect permanently via `next.config.mjs`.
 
 ---
 
-## 3. Service catalogue
+## 5. Content model
 
-- **169 services** across 12 categories:
-  Search & AI Visibility, Paid Media, Content & Brand, Social, Email & Lifecycle, Web & CRO, AI & Automation, Video & Creative, Strategy, Analytics, PR & Reputation, Industry Marketing.
-- All services come from structured data files, not auto-generated filler.
-- Each has a unique summary, deliverables, process, FAQs, timeline and related services.
-- No service prices are displayed anywhere.
-
-Data locations:
+All content is structured data; pages render it. No CMS is required.
 
 | Content | File |
 | --- | --- |
-| Categories, shared process/FAQs/stats | `data/services/categories.js` |
-| Core SEO/local/ecommerce/AEO/GEO | `data/services/search.js` |
-| Subservices for SEO/AEO/GEO | `data/services/search-visibility.js` |
-| Core paid/content/social/web/AI etc. | `data/services/*.js` |
-| Additional catalogue services | `data/services/extras.js` |
-| Normalisation, related services, A–Z | `data/services/index.js` |
+| Services (helper `s(slug, title, options)`) | `data/services/*.js` |
+| Categories, shared process, FAQs and stats | `data/services/categories.js` |
+| Service normalisation, related services, A–Z | `data/services/index.js` |
+| Blog notes | `data/blog.js` |
+| Long-form articles | `data/articles.js` |
+| Tags and external sources | `data/taxonomy.js` |
+| Industries | `data/industries.js` |
+| Engagement models | `data/projects.js` |
+| Role profiles | `data/roles.js` |
+| Glossary | `data/glossary.js` |
+| Site identity, navigation, stats, policies | `data/site.js` |
+| Photography registry | `data/images.js` |
+
+**Add a service:** create or extend an entry with `s('slug', 'Title', { … })` in the relevant `data/services/*.js` file. `data/services/index.js` adds the category, tone, icon, process, FAQs and related links automatically.
+
+**Add an article or blog note:** append an object to `data/articles.js` or `data/blog.js`, then add its tags to the matching map in `data/taxonomy.js`. Archive pages and tags are generated from that map.
+
+**Add an industry:** append to `data/industries.js` and list existing service slugs in `serviceSlugs`. The detail page validates the rest.
 
 ---
 
-## 4. Blog and Articles (separate)
+## 6. Photography and iconography
 
-- **Blog** `/blog` — current observations, practical notes, tutorials and industry updates.
-- **Articles** `/articles` — long-form, evergreen guides with further reading.
-- Both have:
-  - Search and category filters.
-  - Category and tag archive pages.
-  - Reading time, publication date and update date.
-  - Author attribution to **Cedar Click Editorial** (no invented people).
-  - Related content and social sharing.
-  - Table of contents on article pages.
-- Articles include a **Further reading** block linking to official documentation (Google Search Central, web.dev, GA4, Google Ads, email sender guidelines, etc.).
-- The A–Z guide `/articles/digital-marketing-a-to-z` covers all 26 letters.
-- The glossary `/glossary` contains 128+ terms with service links.
-- Editorial policy: `/editorial-policy`; corrections: `/content-corrections`.
+### Photography
+
+Photography is centralised in **`data/images.js`** and rendered through **`components/CoverImage.jsx`**. Images are sourced from Unsplash and used under the Unsplash License; they are editorial art direction, not documentation of named clients or staff.
+
+- `photos` — named editorial images (team, analytics, commerce, healthcare, etc.).
+- `projectImages`, `postImages`, `industryImages`, `categoryImages` — per-slug mappings.
+- `socialImage` — the default 1200 × 630 Open Graph image.
+- `homeCollage` — the homepage photo strip.
+
+`CoverImage` renders a responsive `next/image` with:
+
+- a `sizes` hint for every context,
+- a brand-tone gradient wash so the card identity survives while the image loads,
+- an optional hover zoom for linked cards,
+- explicit `alt` text from the registry.
+
+**Swapping a photo:** update the entry in `data/images.js`. Keep the alt text accurate — these are stock editorial photographs, not images of named clients or team members, and should never be captioned as such.
+
+**Allow-listed host:** Unsplash is configured in `next.config.mjs` under `images.remotePatterns`. Add a new host there before referencing it.
+
+`public/images/` is reserved for local assets. Site photography is not stored in the repository.
+
+### Iconography
+
+- All UI icons come from **Lucide** via `components/ServiceIcon.jsx`.
+- Data files reference icon **keys** (`icon: 'search'`), not imports, so a service can change its icon without touching JSX.
+- Unknown keys fall back to `Sparkles`; `npm run check:links` reports any key that is missing from the map.
+- The favicon and maskable app icon are `public/favicon.svg`; the web app manifest is `public/site.webmanifest`.
+- Social profile icons appear in the footer only when `site.socials` contains verified profiles. It is intentionally empty, so no fake profiles are shown.
 
 ---
 
-## 5. Proof and honesty policy
+## 7. SEO, AEO, GEO and Search Console
 
-The site deliberately does **not** contain:
-
-- Fake client names, logos, testimonials or case-study results.
-- Invented team biographies, qualifications or expert personas.
-- Guarantees about rankings, traffic, revenue or AI citations.
-- Fabricated statistics, sources or completed campaigns.
-- Fake form submissions.
-
-`/work` contains **illustrative engagement models** only. `/case-studies` explains the standard a verified case study must meet. Verified references can be requested during a proposal conversation.
-
----
-
-## 6. SEO, AEO and GEO implementation
-
-- Semantic headings, canonical URLs, metadata and Open Graph/Twitter tags via `components/Seo.jsx`.
-- Dynamic XML sitemap: `pages/sitemap-index.xml.jsx`; `public/sitemap.xml` is a sitemap index.
+- Metadata, canonical URLs, Open Graph and Twitter tags: `components/Seo.jsx` (default share image is the 1200 × 630 `socialImage`).
+- Structured data: `ProfessionalService` + `WebSite` (home), `Service` + `FAQPage` + `BreadcrumbList` (services), `Article` (blog/articles), `DefinedTermSet` (glossary), `FAQPage` (FAQ).
+- `pages/sitemap-index.xml.jsx` generates the XML sitemap from the same data that builds the routes. `public/sitemap.xml` is the static index.
 - `public/robots.txt` allows standard crawlers and major AI/answer-engine crawlers.
-- `public/llms.txt` provides an assistant-readable site map and notes on pricing/proof policy.
-- Structured data:
-  - `ProfessionalService` + `WebSite` on the homepage.
-  - `Service`, `FAQPage` and `BreadcrumbList` on service pages.
-  - `Article` on blog/articles.
-  - `DefinedTermSet` on the glossary.
-  - `FAQPage` on the FAQ page.
-- Answer-first content patterns, question-led headings, visible dates and named editorial attribution.
-- Internal linking across services, categories, industries, blog, articles, tags, glossary and policies.
-- Breadcrumbs, redirects for legacy URLs and a human-readable `/sitemap`.
-- No keyword stuffing, fake citations or manipulative AI-visibility tactics.
+- `public/llms.txt` is an assistant-readable map of the site and its proof/pricing policy.
+- Breadcrumbs, human-readable `/sitemap`, A–Z glossary and internal links across services, categories, industries and editorial content.
+
+### Google Search Console verification
+
+The HTML verification file lives at `public/google1ab7400cf65ca469.html` and contains the required one-line token.
+
+Netlify's Next.js runtime can route `.html` requests to the server handler instead of the static file. `netlify.toml` therefore forces a **200 rewrite** from the verification URL to a non-`.html` copy (`public/google-verification-1ab7400cf65ca469.txt`), and disables pretty-URL normalisation. Verify after deploying:
+
+```bash
+curl -i https://cedarclick.netlify.app/google1ab7400cf65ca469.html
+```
+
+Expected: `200` with `google-site-verification: google1ab7400cf65ca469.html`.
+
+Alternative: a `<meta name="google-site-verification" content="…">` tag is already rendered on every page from `pages/_app.jsx`. If you switch to the meta-tag method, replace that token with the one Search Console gives you. Both methods can coexist.
 
 ---
 
-## 7. Forms, analytics and privacy
+## 8. Forms, analytics and privacy
 
 ### Forms
 
-`components/LeadForm.jsx` is shared by contact, consultation and website-audit pages.
+`components/LeadForm.jsx` is shared by contact, consultation and website-audit.
 
-- Client-side validation and accessible error messages.
-- Honeypot field for basic spam reduction.
-- **No fake server-side submission.** The form prepares an email and explicitly tells the visitor that nothing has been sent until they send it from their own email app.
-- No API keys or secrets are exposed.
+- Client-side validation, accessible errors and a honeypot field.
+- **No fake submission.** The form prepares an email in the visitor's mail app and says so plainly.
+- No secrets or API keys in client code.
 
-If you connect a backend or form service later, update `LeadForm` and document the change.
+To add a real backend, replace the mailto hand-off in `LeadForm` with a server endpoint and update the copy so it remains truthful.
 
 ### Analytics
 
-`components/Analytics.jsx` loads analytics only when environment variables are configured:
+`components/Analytics.jsx` loads nothing unless configured:
 
 ```bash
 NEXT_PUBLIC_GA_ID=
@@ -169,111 +235,151 @@ NEXT_PUBLIC_GTM_ID=
 NEXT_PUBLIC_PLAUSIBLE_DOMAIN=
 ```
 
-With no IDs set, no analytics scripts load. `lib/analytics.js` provides a safe `trackEvent` helper used for CTA and form-preparation events. Consent management should be added where required by local law.
+`lib/analytics.js` exposes a safe `trackEvent` helper. Add a consent mechanism where local law requires one.
 
-Copy `.env.example` to `.env.local` and fill in only the integrations you actually use.
+Copy `.env.example` to `.env.local` and fill in only the integrations you use.
+
+### Privacy
+
+Legal pages are templates and require review by qualified counsel for the operating jurisdiction. Contact details are centralised in `data/site.js`.
 
 ---
 
-## 8. Local development
-
-Requires Node.js 20.9 or newer.
+## 9. Quality checks
 
 ```bash
-npm install
-npm run dev
+npm run check:links            # internal routes, data references, icons
+npm run check:links:external   # + HTTP status for external links and photos
+npm run lint
+npm run build
 ```
 
-On Windows you can also double-click `start.bat`. On Git Bash/Linux/macOS, run `bash start.sh`. Both install dependencies if needed and start the Next.js dev server.
+The link audit verifies:
 
-Open `http://localhost:3000`.
+- every literal internal `href`,
+- every template link against generated slug sets,
+- Next.js redirect sources,
+- industry → service and service → related references,
+- `getService` / `getIndustry` / `getProject` / `getBlogPost` / `getArticle` / `getCategory` lookups,
+- icon keys used in data,
+- public assets referenced by the app.
 
-Production:
+Run it before every deploy. It is fast and requires no network unless `--external` is passed.
+
+---
+
+## 10. Deployment
+
+### Netlify (primary)
+
+`netlify.toml` uses the official Next.js runtime:
+
+```toml
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+```
+
+On Windows, `deploy-netlify.bat` builds, links the site, deploys to production and prints live status checks. If the CLI has logged out:
+
+```bash
+npx netlify-cli login
+```
+
+### Vercel
+
+Import the repository, add the environment variables above and deploy. The site uses server rendering for `/sitemap-index.xml`, so a static-only export is not sufficient.
+
+### Any Node host
 
 ```bash
 npm run build
 npm start
 ```
 
----
-
-## 9. Deploy
-
-- **Vercel:** import the repository, set the environment variables above, deploy. `/sitemap-index.xml` is a server-rendered route, so use a hosting target that supports `next start`/server rendering (not a static-only export).
-- **Other Node hosts:** run `npm run build` and `npm start` behind your process manager and reverse proxy.
-- Set the production domain in `data/site.js`, `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`, `pages/sitemap-index.xml.jsx`, `components/LegalPage.jsx` and `.env.local`.
+Run it behind a process manager and reverse proxy.
 
 ---
 
-## 10. GitHub automation
+## 11. Domain and launch checklist
+
+1. **Canonical domain.** The site currently uses `https://cedarclick.netlify.app`. To move to a custom domain, update:
+   - `data/site.js` (`site.url`),
+   - `public/robots.txt`, `public/sitemap.xml`, `public/llms.txt`,
+   - `.env.example` / `.env.local`,
+   - `next.config.mjs` only if redirects need the new host.
+2. **Contact details** in `data/site.js`: email, optional verified phone, verified `socials`.
+3. **Legal review** of privacy, terms, cookie policy, disclaimer, accessibility and editorial pages.
+4. **Analytics and consent** if required in your market.
+5. **Forms** — connect a backend if server-side delivery is required.
+6. **Case studies and references** — publish only with written client permission and verified facts.
+7. **Search Console** — verify the property, submit `https://<domain>/sitemap.xml`, and confirm the verification URL returns 200.
+8. **Social preview** — confirm `socialImage` in `data/images.js` renders in link previews.
+
+---
+
+## 12. GitHub automation
 
 **Repository:** https://github.com/daniyal44/CedarClick-Digital
 
-`github.bat` is the one-click publisher. It is pinned to this repository and will add `origin` if it is missing or update it if it points elsewhere.
+`github.bat` (Windows, one click) and `github.sh` (Git Bash / macOS / Linux) stage, commit and push safely.
 
-If the local and GitHub histories are unrelated (for example, when moving an existing local project into a newly created repository), the script automatically reconciles them with a normal merge commit. The remote commit history is preserved, the current local files become the site version, and no force-push is used.
+- Pinned to this repository; `origin` is added or corrected if needed.
+- Default commit message: **“Update Cedar Click website”**.
+- Refuses likely secrets (`.env`, `.env.local`, `.env.production`, `.pem`, `.key`, credentials, `id_rsa`); `.env.example` is allowed.
+- Excludes `.next` and `dist` build output.
+- Reconciles unrelated/diverged history with a normal merge commit — no force-push.
+- Reports success only when Git confirms the push.
 
-### Windows — `github.bat` (one click)
-
-Double-click `github.bat`. No typing or confirmation is required. It:
-
-1. Changes to the script’s own folder (handles spaces).
-2. Verifies this is the Cedar Click Next.js project.
-3. Checks Git, repository, branch, `origin` and the Git identity.
-4. Stages pending changes with the default commit message **“Update Cedar Click website”**.
-5. Refuses to commit likely secrets (`.env`, `.env.local`, `.env.production`, `.pem`, `.key`, credentials, `id_rsa`). `.env.example` is allowed.
-6. Excludes `.next` and `dist` build output from the commit even if those paths were tracked previously.
-7. Automatically reconciles diverged/unrelated remote history with a normal merge commit, preserving remote history.
-8. Pushes directly to the current branch with `-u origin`.
-9. Reports success only when Git confirms the push.
-10. Never force-pushes, resets or deletes branches.
-
-Build validation is **skipped by default** to keep the one-click flow fast. To validate the production build before pushing:
+Validate the production build before pushing:
 
 ```bat
 github.bat --build
 ```
 
-If the build fails with `--build`, nothing is committed or pushed. The normal one-click run still pushes source changes.
-
-### Git Bash / macOS / Linux — `github.sh`
-
-Run `bash github.sh` for the same safe workflow. The Windows one-click script is the primary path for this project.
+If the build fails with `--build`, nothing is committed or pushed.
 
 ---
 
-## 11. Before launch — required replacements
+## 13. Project structure
 
-1. **Contact details** in `data/site.js`: `email` (currently placeholder), optional verified `phone`, verified social profiles (`socials` is empty by design).
-2. **Canonical domain** `https://cedarclick.com` in the files listed in section 9.
-3. **Social preview image** — `components/Seo.jsx` currently defaults to `/favicon.svg`; add a 1200×630 PNG/JPG.
-4. **Legal review** — privacy, terms, cookie policy, disclaimer, accessibility and editorial pages are templates and must be reviewed by qualified counsel for your jurisdiction.
-5. **Case studies and references** — add only with written client permission and verified facts.
-6. **Analytics and consent** — configure IDs and a consent mechanism if required.
-7. **Forms** — connect a real backend/service if you want server-side delivery; keep the honest no-backend message otherwise.
-
----
-
-## 12. Testing status
-
-Static checks completed during implementation:
-
-- Verified all service slugs are unique (169 services).
-- Verified all Lucide icon imports against the installed `lucide-react` exports.
-- Verified removed fake names/results/team data no longer appear in active code.
-- Verified internal links for new routes and category/tag/industry pages.
-- Verified the sitemap includes services, categories, industries, blog articles, tags and legal pages.
-
-The production build could not be executed in this session because the environment’s command classifier was unavailable. Run:
-
-```bash
-npm run build
+```text
+.
+├── components/          # Layout, nav, footer, cards, hero, forms, CoverImage, ServiceIcon
+├── data/                # All structured content, including images.js
+│   └── services/        # 169 service records in per-discipline files
+├── lib/                 # Formatting and analytics helpers
+├── pages/               # Next.js Pages Router routes
+│   ├── services/        # index, [slug], category/[slug]
+│   ├── industries/      # index, [slug]
+│   ├── blog/            # index, [slug], category, tag
+│   ├── articles/        # index, [slug], category, tag
+│   ├── work/            # index, [slug]
+│   └── careers/         # index, [slug]
+├── public/              # favicon, manifest, robots, sitemap index, verification files
+├── scripts/check-links.mjs
+├── netlify.toml
+├── next.config.mjs
+└── tailwind.config.js
 ```
 
-and fix any issue it reports before deploying. Do not treat this README as a claim that the build passed.
+---
+
+## 14. Testing status
+
+This README must stay honest about what has and has not been run.
+
+- Content, routes and data have been built as structured sources and are checked by `scripts/check-links.mjs`.
+- Photography URLs are verified with `npm run check:links:external`.
+- The production build and lint pass/fail status is recorded below after each release.
+
+> **Release checklist:** run `npm run check:links`, `npm run lint` and `npm run build` locally or in CI, and paste the result here before announcing the release.
 
 ---
 
-## 13. Legacy files
+## 15. Legacy files
 
-`src/`, `dist/`, `index.html`, `za.html`, `frontend-LMS/` and the legacy `pages/insights`/`pages/pricing` stubs are from earlier builds. They are not part of the current site and can be removed after a final search for references.
+`src/`, `dist/`, `index.html`, `za.html`, `frontend-LMS/` and the legacy `pages/insights` / `pages/pricing` stubs are from earlier builds. They are not part of the current Next.js app (`pageExtensions: ['jsx']` ignores the legacy `.js` page). They can be removed after a final search for references.

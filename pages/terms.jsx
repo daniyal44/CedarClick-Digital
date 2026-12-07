@@ -7,7 +7,7 @@ const sections = [
     blocks: [
       {
         type: 'p',
-        text: 'These Terms of Service govern your use of cedarclick.com and any services provided by Cedar Click. By using this website or engaging our services, you agree to these terms. If you do not agree, please do not use the site or our services.',
+        text: 'These Terms of Service govern your use of this website and any services provided by Cedar Click. By using this website or engaging our services, you agree to these terms. If you do not agree, please do not use the site or our services.',
       },
       {
         type: 'p',

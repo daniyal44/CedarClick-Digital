@@ -17,6 +17,7 @@ import {
   servicesByCategory,
 } from '../../data/services'
 import { faqs, growthPillars, processSteps } from '../../data/site'
+import { photos } from '../../data/images'
 
 const models = [
   {
@@ -89,6 +90,7 @@ export default function ServicesPage() {
         title={`${serviceCount} ways to grow. One accountable team.`}
         description="Search, paid media, content, social, web, lifecycle and analytics — organised around the business problem, not the agency org chart. Start with one channel or build a full growth programme. We work with local businesses, e-commerce stores, SaaS teams, professional practices and multi-location brands."
         breadcrumbs={[{ label: 'Services' }]}
+        image={photos.marketing}
         actions={
           <>
             <Link href="/consultation" className="btn btn-primary">

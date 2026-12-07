@@ -13,7 +13,7 @@ const palettes = {
   emerald: { from: '#064E3B', via: '#047857', to: '#10B981' },
 }
 
-export default function ProjectVisual({ project, className = '', priority = false, sizes, label = true }) {
+export default function ProjectVisual({ project, className = '', priority = false, sizes }) {
   const p = palettes[project.tone] || palettes.brand
   const image = projectImage(project.slug)
 
@@ -22,30 +22,22 @@ export default function ProjectVisual({ project, className = '', priority = fals
       className={`relative overflow-hidden ${className}`}
       style={{ background: `linear-gradient(135deg, ${p.from} 0%, ${p.via} 55%, ${p.to} 100%)` }}
     >
-      <CoverImage
-        src={image.src}
-        alt={image.alt}
-        tone={project.tone}
-        sizes={sizes || '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw'}
-        priority={priority}
-        className="absolute inset-0 h-full w-full"
-      />
+      <div className="absolute inset-0">
+        <CoverImage
+          src={image.src}
+          alt={image.alt}
+          tone={project.tone}
+          wash={false}
+          sizes={sizes || '(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw'}
+          priority={priority}
+          className="h-full w-full"
+        />
+      </div>
 
       <span
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-950/55 via-brand-950/5 to-transparent"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-950/45 via-brand-950/5 to-transparent"
         aria-hidden="true"
       />
-
-      {label ? (
-        <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-brand-800 backdrop-blur">
-          <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
-          {project.category}
-        </span>
-      ) : null}
-
-      <span className="absolute bottom-4 left-4 right-4 text-[11px] font-semibold text-white/80">
-        {project.title}
-      </span>
     </div>
   )
 }

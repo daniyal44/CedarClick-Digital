@@ -1,0 +1,24 @@
+{
+  "name": "Cedar Click — Digital Marketing",
+  "short_name": "Cedar Click",
+  "description": "Full-service digital marketing: SEO, AEO, GEO, paid media, content, social, web and analytics.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F8F6F0",
+  "theme_color": "#145C52",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -71,7 +71,7 @@ export const industries = [
       'Build comparison, alternative, integration and problem-led content around real buyer questions.',
       'Connect lifecycle messaging and reporting to activation and retention, not just trials.',
     ],
-    serviceSlugs: ['seo', 'aeo', 'content-strategy', 'linkedin-ads', 'email-marketing', 'marketing-dashboards'],
+    serviceSlugs: ['seo', 'answer-engine-optimization', 'content-strategy', 'linkedin-ads', 'email-marketing', 'marketing-dashboards'],
     faqs: [
       ['Do you work with product-led growth?', 'Yes. We connect acquisition messaging to the activation moment and the data that proves it happened.'],
       ['How do you measure SaaS marketing?', 'Qualified pipeline, trial-to-paid, activation, CAC payback and net revenue retention, depending on the model.'],

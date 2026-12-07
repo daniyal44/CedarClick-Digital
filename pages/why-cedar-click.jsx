@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero'
 import CTASection from '../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { commitments, principles, processSteps, values } from '../data/site'
+import { photos } from '../data/images'
 
 const differentiators = [
   {
@@ -52,6 +53,7 @@ export default function WhyCedarClickPage() {
         title="A clearer way to buy marketing."
         description="Most agencies sell activity. We sell a diagnosis, a plan and a measurement standard — with senior people who stay accountable for the work."
         breadcrumbs={[{ label: 'Why Cedar Click' }]}
+        image={photos.teamTable}
         actions={
           <>
             <Link href="/consultation" className="btn btn-primary">

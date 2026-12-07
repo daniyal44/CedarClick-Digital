@@ -5,7 +5,7 @@ const sections = [
     id: 'overview',
     title: 'Overview',
     blocks: [
-      { type: 'p', text: 'This Cookie Policy explains how Cedar Click uses cookies, local storage and similar technologies on cedarclick.com. It should be read alongside our Privacy Policy.' },
+      { type: 'p', text: 'This Cookie Policy explains how Cedar Click uses cookies, local storage and similar technologies on this website. It should be read alongside our Privacy Policy.' },
       { type: 'p', text: 'We aim to collect as little data as possible. The site is designed to work without advertising trackers, and analytics are only enabled when a measurement ID has been configured by the site owner.' },
     ],
   },

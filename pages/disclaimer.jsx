@@ -5,7 +5,7 @@ const sections = [
     id: 'general',
     title: 'General information only',
     blocks: [
-      { type: 'p', text: 'The content on cedarclick.com is provided for general information and educational purposes. It does not constitute legal, financial, medical, regulatory or other professional advice, and it does not create a client relationship on its own.' },
+      { type: 'p', text: 'The content on this website is provided for general information and educational purposes. It does not constitute legal, financial, medical, regulatory or other professional advice, and it does not create a client relationship on its own.' },
       { type: 'p', text: 'You should obtain advice appropriate to your circumstances before acting on anything you read here. Marketing outcomes depend on many factors outside any agency’s control.' },
     ],
   },

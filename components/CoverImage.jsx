@@ -15,13 +15,14 @@ export default function CoverImage({
   priority = false,
   zoom = true,
   overlay = false,
+  wash = true,
   tone = 'brand',
 }) {
-  const wash = {
+  const washClass = {
     brand: 'from-brand-950/45',
     amber: 'from-amber-950/40',
-    coral: 'from-coral-950/40',
-    sky: 'from-skybrand-950/40',
+    coral: 'from-coral-900/40',
+    sky: 'from-skybrand-900/40',
     violet: 'from-violet-950/40',
     emerald: 'from-emerald-950/40',
   }[tone] || 'from-brand-950/45'
@@ -36,10 +37,12 @@ export default function CoverImage({
         priority={priority}
         className={`object-cover ${zoom ? 'transition-transform duration-700 ease-smooth group-hover:scale-[1.05]' : ''}`}
       />
-      <span
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${wash} via-transparent to-transparent opacity-70`}
-        aria-hidden="true"
-      />
+      {wash ? (
+        <span
+          className={`pointer-events-none absolute inset-0 bg-gradient-to-t ${washClass} via-transparent to-transparent opacity-70`}
+          aria-hidden="true"
+        />
+      ) : null}
       {overlay ? (
         <span
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-brand-950/60 via-brand-950/10 to-transparent"

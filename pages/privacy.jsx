@@ -11,7 +11,7 @@ const sections = [
       },
       {
         type: 'p',
-        text: 'This policy applies to cedarclick.com and to enquiries and proposals made through it. It does not replace any separate data-processing agreement we sign with a client for project work.',
+        text: 'This policy applies to this website and to enquiries and proposals made through it. It does not replace any separate data-processing agreement we sign with a client for project work.',
       },
     ],
   },

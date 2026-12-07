@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import Link from 'next/link'
-import { ArrowUpRight, Check, Instagram, Linkedin, Twitter, Youtube } from 'lucide-react'
+import { ArrowUpRight, Check } from 'lucide-react'
+import { FaInstagram, FaLinkedinIn, FaXTwitter, FaYoutube } from 'react-icons/fa6'
 import Logo from './Logo'
 import { serviceCategories } from '../data/services'
 import { site } from '../data/site'
 
-const socialIcons = { LinkedIn: Linkedin, Instagram: Instagram, 'X (Twitter)': Twitter, YouTube: Youtube }
+const socialIcons = { LinkedIn: FaLinkedinIn, Instagram: FaInstagram, 'X (Twitter)': FaXTwitter, YouTube: FaYoutube }
 
 const columns = [
   {

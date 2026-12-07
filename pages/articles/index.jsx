@@ -4,9 +4,11 @@ import { ArrowUpRight, BookOpen, Clock3, Search } from 'lucide-react'
 import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
 import PostCard from '../../components/PostCard'
+import CoverImage from '../../components/CoverImage'
 import CTASection from '../../components/CTASection'
 import { Avatar, Reveal, SectionHeading } from '../../components/ui'
 import { formatDate } from '../../lib/format'
+import { postImage, photos } from '../../data/images'
 import { articleCategories, articles } from '../../data/articles'
 import { site } from '../../data/site'
 import { allTagsFor, tagsFor } from '../../data/taxonomy'
@@ -46,6 +48,7 @@ export default function ArticlesPage() {
         title="The long version, written to be used."
         description="Practical guides on the disciplines behind the work: search visibility, paid media, content, conversion, lifecycle and measurement. Each one is updated when the landscape changes."
         breadcrumbs={[{ label: 'Articles' }]}
+        image={photos.writing}
         aside={
           <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
             <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
@@ -109,13 +112,23 @@ export default function ArticlesPage() {
                   </span>
                 </div>
               </div>
-              <div className={`relative min-h-[280px] overflow-hidden bg-gradient-to-br ${featuredTone.gradient}`}>
-                <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" aria-hidden="true" />
-                <div className="pointer-events-none absolute -right-12 -top-12 h-64 w-64 rounded-full border border-white/20" aria-hidden="true" />
-                <div className="pointer-events-none absolute bottom-10 left-10 right-10 rounded-3xl border border-white/20 bg-white/10 p-5 backdrop-blur">
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-white/60">A–Z · 2026</p>
-                  <p className="mt-3 font-display text-4xl font-semibold leading-none tracking-tight text-white/90">26 letters.</p>
-                  <p className="mt-1 font-display text-4xl font-semibold leading-none tracking-tight text-white/55">One clear map.</p>
+              <div className="relative min-h-[300px] overflow-hidden">
+                <div className="absolute inset-0">
+                  <CoverImage
+                    src={postImage(featured.slug).src}
+                    alt={postImage(featured.slug).alt}
+                    tone={featured.tone}
+                    overlay
+                    zoom={false}
+                    className="h-full w-full"
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                  />
+                </div>
+                <div className="pointer-events-none absolute inset-0 dot-grid opacity-15" aria-hidden="true" />
+                <div className="absolute bottom-10 left-10 right-10 rounded-3xl border border-white/20 bg-brand-950/35 p-5 backdrop-blur">
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.24em] text-white/70">A–Z · 2026</p>
+                  <p className="mt-3 font-display text-4xl font-semibold leading-none tracking-tight text-white/95">26 letters.</p>
+                  <p className="mt-1 font-display text-4xl font-semibold leading-none tracking-tight text-white/70">One clear map.</p>
                 </div>
               </div>
             </Link>

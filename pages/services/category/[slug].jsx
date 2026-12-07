@@ -4,9 +4,11 @@ import Seo from '../../../components/Seo'
 import PageHero from '../../../components/PageHero'
 import ServiceCard from '../../../components/ServiceCard'
 import ServiceIcon from '../../../components/ServiceIcon'
+import CoverImage from '../../../components/CoverImage'
 import FaqList from '../../../components/FaqList'
 import CTASection from '../../../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../../../components/ui'
+import { categoryImage } from '../../../data/images'
 import { getCategory, serviceCategories, servicesByCategory } from '../../../data/services'
 import { tone as getTone } from '../../../components/tones'
 
@@ -18,6 +20,7 @@ export default function ServiceCategoryPage({ category, services, otherCategorie
       <Seo
         title={`${category.title} Services`}
         description={`${category.description} Explore ${services.length} ${category.title.toLowerCase()} services from Cedar Click.`}
+        image={categoryImage(category.slug).src}
       />
 
       <PageHero
@@ -50,6 +53,21 @@ export default function ServiceCategoryPage({ category, services, otherCategorie
           </div>
         }
       />
+
+      <section className="border-b border-line bg-cream-soft">
+        <div className="shell py-8 sm:py-10">
+          <Reveal>
+            <CoverImage
+              src={categoryImage(category.slug).src}
+              alt={categoryImage(category.slug).alt}
+              tone={category.tone}
+              priority
+              className="aspect-[16/9] rounded-4xl border border-line shadow-soft sm:aspect-[21/8]"
+              sizes="(max-width: 1280px) 100vw, 1200px"
+            />
+          </Reveal>
+        </div>
+      </section>
 
       <section className="section">
         <div className="shell">

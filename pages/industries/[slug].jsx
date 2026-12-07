@@ -4,11 +4,14 @@ import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
 import ServiceIcon from '../../components/ServiceIcon'
 import ServiceCard from '../../components/ServiceCard'
+import CoverImage from '../../components/CoverImage'
 import FaqList from '../../components/FaqList'
 import CTASection from '../../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../../components/ui'
 import { getIndustry, industries } from '../../data/industries'
+import { industryImage } from '../../data/images'
 import { getService } from '../../data/services'
+import { site } from '../../data/site'
 import { tone as getTone } from '../../components/tones'
 
 export default function IndustryPage({ industry, services, related }) {
@@ -21,13 +24,13 @@ export default function IndustryPage({ industry, services, related }) {
     serviceType: industry.title,
     description: industry.description,
     areaServed: 'Worldwide',
-    provider: { '@type': 'ProfessionalService', name: 'Cedar Click', url: 'https://cedarclick.com' },
+    provider: { '@type': 'ProfessionalService', name: 'Cedar Click', url: site.url },
     category: 'Digital marketing',
   }
 
   return (
     <>
-      <Seo title={industry.title} description={industry.description} />
+      <Seo title={industry.title} description={industry.description} image={industryImage(industry.slug).src} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <PageHero
@@ -62,6 +65,21 @@ export default function IndustryPage({ industry, services, related }) {
           </div>
         }
       />
+
+      <section className="border-b border-line bg-cream-soft">
+        <div className="shell py-8 sm:py-10">
+          <Reveal>
+            <CoverImage
+              src={industryImage(industry.slug).src}
+              alt={industryImage(industry.slug).alt}
+              tone={industry.tone}
+              priority
+              className="aspect-[16/9] rounded-4xl border border-line shadow-soft sm:aspect-[21/8]"
+              sizes="(max-width: 1280px) 100vw, 1200px"
+            />
+          </Reveal>
+        </div>
+      </section>
 
       <section className="section">
         <div className="shell">

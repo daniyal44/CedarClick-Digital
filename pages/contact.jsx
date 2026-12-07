@@ -3,9 +3,11 @@ import { ArrowUpRight, Clock3, Mail, MapPin, MessageSquare, Phone } from 'lucide
 import Seo from '../components/Seo'
 import PageHero from '../components/PageHero'
 import ContactForm from '../components/ContactForm'
+import CoverImage from '../components/CoverImage'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { faqs, site } from '../data/site'
+import { photos } from '../data/images'
 
 export default function ContactPage() {
   return (
@@ -123,6 +125,13 @@ export default function ContactPage() {
                       ))}
                     </ol>
                   </div>
+
+                  <CoverImage
+                    src={photos.contact.src}
+                    alt={photos.contact.alt}
+                    className="aspect-[4/3] rounded-3xl border border-line"
+                    sizes="(max-width: 1024px) 100vw, 40vw"
+                  />
 
                   {site.socials.length ? (
                     <div className="rounded-3xl border border-line bg-white p-6 sm:p-7">

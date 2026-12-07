@@ -4,9 +4,11 @@ import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
 import ServiceIcon from '../../components/ServiceIcon'
 import ServiceCard from '../../components/ServiceCard'
+import CoverImage from '../../components/CoverImage'
 import FaqList from '../../components/FaqList'
 import CTASection from '../../components/CTASection'
 import { ArrowLink, Eyebrow, Reveal, SectionHeading } from '../../components/ui'
+import { categoryImage } from '../../data/images'
 import {
   getRelatedServices,
   getService,
@@ -58,7 +60,7 @@ export default function ServiceDetail({ service, related }) {
 
   return (
     <>
-      <Seo title={service.title} description={service.summary} type="website" />
+      <Seo title={service.title} description={service.summary} type="website" image={categoryImage(service.categorySlug).src} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -143,6 +145,21 @@ export default function ServiceDetail({ service, related }) {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-cream-soft">
+        <div className="shell py-8 sm:py-10">
+          <Reveal>
+            <CoverImage
+              src={categoryImage(service.categorySlug).src}
+              alt={categoryImage(service.categorySlug).alt}
+              tone={service.tone}
+              priority
+              className="aspect-[16/9] rounded-4xl border border-line shadow-soft sm:aspect-[21/8]"
+              sizes="(max-width: 1280px) 100vw, 1200px"
+            />
+          </Reveal>
         </div>
       </section>
 

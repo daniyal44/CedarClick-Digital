@@ -5,6 +5,7 @@ import ProjectVisual from '../../components/ProjectVisual'
 import CTASection from '../../components/CTASection'
 import { Breadcrumbs, Eyebrow, Reveal, SectionHeading } from '../../components/ui'
 import { getProject, projects } from '../../data/projects'
+import { projectImage } from '../../data/images'
 import { tone as getTone } from '../../components/tones'
 
 export default function ProjectPage({ project, nextProject }) {
@@ -16,6 +17,7 @@ export default function ProjectPage({ project, nextProject }) {
         title={`Engagement model — ${project.title}`}
         description={project.summary}
         type="article"
+        image={projectImage(project.slug).src}
       />
 
       <section className="relative overflow-hidden border-b border-line bg-cream-soft">
@@ -59,7 +61,12 @@ export default function ProjectPage({ project, nextProject }) {
 
           <Reveal className="mt-12">
             <div className="overflow-hidden rounded-4xl border border-line shadow-lift">
-              <ProjectVisual project={project} className="aspect-[16/9] sm:aspect-[16/7]" />
+              <ProjectVisual
+                project={project}
+                priority
+                className="aspect-[16/9] sm:aspect-[16/7]"
+                sizes="(max-width: 1280px) 100vw, 1200px"
+              />
             </div>
           </Reveal>
         </div>

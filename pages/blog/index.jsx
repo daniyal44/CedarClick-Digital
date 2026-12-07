@@ -4,9 +4,11 @@ import { ArrowUpRight, Radio, Search } from 'lucide-react'
 import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
 import PostCard from '../../components/PostCard'
+import CoverImage from '../../components/CoverImage'
 import CTASection from '../../components/CTASection'
 import { Avatar, Reveal, SectionHeading } from '../../components/ui'
 import { formatDate } from '../../lib/format'
+import { postImage, photos } from '../../data/images'
 import { blogCategories, blogPosts } from '../../data/blog'
 import { site } from '../../data/site'
 import { allTagsFor, tagsFor } from '../../data/taxonomy'
@@ -46,6 +48,7 @@ export default function BlogPage() {
         title="What changed this week, and what to do about it."
         description="Short, current notes on search, AI answers, paid media, content and measurement. Written for operators who need to make a decision, not collect another newsletter."
         breadcrumbs={[{ label: 'Blog' }]}
+        image={photos.notes}
         aside={
           <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
             <div className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
@@ -110,17 +113,25 @@ export default function BlogPage() {
                   </span>
                 </div>
               </div>
-              <div className={`relative min-h-[260px] overflow-hidden bg-gradient-to-br ${featuredTone.gradient}`}>
-                <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" aria-hidden="true" />
-                <div className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full border border-white/20" aria-hidden="true" />
-                <div className="pointer-events-none absolute bottom-10 right-10 h-32 w-32 rounded-3xl border border-white/20 bg-white/10 backdrop-blur" aria-hidden="true" />
+              <div className="relative min-h-[280px] overflow-hidden">
+                <div className="absolute inset-0">
+                  <CoverImage
+                    src={postImage(featured.slug).src}
+                    alt={postImage(featured.slug).alt}
+                    tone={featured.tone}
+                    overlay
+                    zoom={false}
+                    className="h-full w-full"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                  />
+                </div>
                 <div className="relative flex h-full flex-col justify-between p-8">
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white/60">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-white/70">
                     Cedar Notes
                   </span>
                   <div>
-                    <p className="font-display text-5xl font-semibold tracking-tight text-white/90">Search</p>
-                    <p className="font-display text-5xl font-semibold tracking-tight text-white/60">moved.</p>
+                    <p className="font-display text-5xl font-semibold tracking-tight text-white/95">Search</p>
+                    <p className="font-display text-5xl font-semibold tracking-tight text-white/65">moved.</p>
                   </div>
                 </div>
               </div>

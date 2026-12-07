@@ -6,10 +6,18 @@
 // photo drifting into two unrelated contexts.
 //
 // The images are used as editorial art direction, not as proof. No photo is
-// captioned as a named client, team member or result.
+// captioned as a named client, team member or result. Photography is sourced
+// from Unsplash and used under the Unsplash License.
 
 const unsplash = (id, width = 1600) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=80`
+
+// Default social-share image (1200 × 630). Kept as a dedicated crop so link
+// previews do not depend on card-sized variants.
+export const socialImage = {
+  src: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&h=630&q=80',
+  alt: 'Cedar Click — a senior digital marketing team working together',
+}
 
 export const photos = {
   teamTable: {

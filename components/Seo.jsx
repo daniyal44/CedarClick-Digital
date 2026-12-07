@@ -1,11 +1,12 @@
 import Head from 'next/head'
 import { useRouter } from 'next/router'
 import { site } from '../data/site'
+import { socialImage } from '../data/images'
 
 export default function Seo({
   title,
   description = site.description,
-  image = '/favicon.svg',
+  image = socialImage.src,
   type = 'website',
   noIndex = false,
 }) {

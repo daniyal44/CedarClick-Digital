@@ -12,6 +12,7 @@ import {
 } from '../data/glossary'
 import { getService } from '../data/services'
 import { site } from '../data/site'
+import { photos } from '../data/images'
 
 export default function GlossaryPage() {
   const [query, setQuery] = useState('')
@@ -66,6 +67,7 @@ export default function GlossaryPage() {
         title="Digital marketing, decoded from A to Z."
         description={`${glossaryTerms.length}+ terms across search, paid media, content, social, email, web, analytics, brand and AI — defined in plain language and linked to the work they describe.`}
         breadcrumbs={[{ label: 'Glossary' }]}
+        image={photos.notes}
         actions={
           <>
             <Link href="/articles/digital-marketing-a-to-z" className="btn btn-primary">

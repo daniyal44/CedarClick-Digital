@@ -1,4 +1,6 @@
-import { ArrowUpRight, Check, Search, Sparkles, TrendingUp } from 'lucide-react'
+import Image from 'next/image'
+import { ArrowUpRight, Check, Search, TrendingUp } from 'lucide-react'
+import { photos } from '../data/images'
 
 const stages = [
   { label: 'Audit & baseline', state: 'complete' },
@@ -78,12 +80,18 @@ export default function HeroPanel() {
 
       <div className="absolute -left-5 top-[42%] hidden rounded-2xl border border-line bg-white p-3.5 shadow-lift sm:block">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-200">
-            <Sparkles className="h-4 w-4" aria-hidden="true" />
+          <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-xl ring-1 ring-brand-100">
+            <Image
+              src={photos.teamMeeting.src}
+              alt={photos.teamMeeting.alt}
+              fill
+              sizes="40px"
+              className="object-cover"
+            />
           </span>
           <div>
-            <p className="font-display text-sm font-semibold text-ink">One plan</p>
-            <p className="text-[10px] text-muted">SEO · AEO · GEO</p>
+            <p className="font-display text-sm font-semibold text-ink">Working in the open</p>
+            <p className="text-[10px] text-muted">Weekly sessions · real work</p>
           </div>
         </div>
       </div>

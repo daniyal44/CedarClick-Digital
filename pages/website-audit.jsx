@@ -7,6 +7,7 @@ import CTASection from '../components/CTASection'
 import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { site } from '../data/site'
+import { photos } from '../data/images'
 
 const auditCovers = [
   {
@@ -71,6 +72,7 @@ export default function WebsiteAuditPage() {
         title="See what your website is telling search engines."
         description="A preliminary, human-reviewed audit of your public website. We look for material issues in technical health, content, visibility, tracking and the primary conversion path — then tell you what we would fix first."
         breadcrumbs={[{ label: 'Free website audit' }]}
+        image={photos.analytics}
         aside={
           <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">What it is</p>

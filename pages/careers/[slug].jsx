@@ -1,10 +1,12 @@
 import Link from 'next/link'
 import { ArrowUpRight, Check, MapPin } from 'lucide-react'
 import Seo from '../../components/Seo'
+import CoverImage from '../../components/CoverImage'
 import CTASection from '../../components/CTASection'
 import { Breadcrumbs, Eyebrow, Reveal, SectionHeading } from '../../components/ui'
 import { getRole, roles } from '../../data/roles'
 import { site } from '../../data/site'
+import { photos } from '../../data/images'
 
 export default function RolePage({ role, otherRoles }) {
   const applyHref = `mailto:${site.email}?subject=${encodeURIComponent(`Open application — ${role.title}`)}`
@@ -72,6 +74,20 @@ export default function RolePage({ role, otherRoles }) {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-cream-soft">
+        <div className="shell py-8 sm:py-10">
+          <Reveal>
+            <CoverImage
+              src={photos.collaboration.src}
+              alt={photos.collaboration.alt}
+              priority
+              className="aspect-[16/9] rounded-4xl border border-line shadow-soft sm:aspect-[21/8]"
+              sizes="(max-width: 1280px) 100vw, 1200px"
+            />
+          </Reveal>
         </div>
       </section>
 

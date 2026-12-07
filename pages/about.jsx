@@ -3,9 +3,11 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import Seo from '../components/Seo'
 import PageHero from '../components/PageHero'
 import LogoMarquee from '../components/LogoMarquee'
+import { PhotoStrip } from '../components/CoverImage'
 import CTASection from '../components/CTASection'
 import { ArrowLink, Eyebrow, Reveal, SectionHeading, Stat } from '../components/ui'
 import ServiceIcon from '../components/ServiceIcon'
+import { photos } from '../data/images'
 import { practices, principles, stats, values } from '../data/site'
 import { tone as getTone } from '../components/tones'
 
@@ -82,6 +84,16 @@ export default function AboutPage() {
 
       <section className="section border-y border-line bg-white">
         <div className="shell">
+          <Reveal>
+            <PhotoStrip
+              className="mb-14"
+              images={[
+                { ...photos.teamTable, caption: 'Working sessions, not status theatre' },
+                { ...photos.workshop, caption: 'Strategy sprints with the people doing the work' },
+                { ...photos.dashboard, caption: 'Measurement reviewed in the open' },
+              ]}
+            />
+          </Reveal>
           <Reveal>
             <SectionHeading
               eyebrow="What we believe"

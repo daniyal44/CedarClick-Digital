@@ -3,6 +3,7 @@ import { ArrowUpRight, Check } from 'lucide-react'
 import Seo from '../components/Seo'
 import HeroPanel from '../components/HeroPanel'
 import LogoMarquee from '../components/LogoMarquee'
+import CoverImage, { PhotoStrip } from '../components/CoverImage'
 import ServiceCard from '../components/ServiceCard'
 import ProjectCard from '../components/ProjectCard'
 import CTASection from '../components/CTASection'
@@ -17,15 +18,16 @@ import { projects } from '../data/projects'
 import { blogPosts } from '../data/blog'
 import { articles } from '../data/articles'
 import { glossaryTerms } from '../data/glossary'
+import { homeCollage, postImage } from '../data/images'
 import {
   commitments,
   growthPillars,
-  industries,
   principles,
   processSteps,
   site,
   stats,
 } from '../data/site'
+import { industries as industryGuides } from '../data/industries'
 import { tone as getTone } from '../components/tones'
 
 const orgJsonLd = {
@@ -143,6 +145,28 @@ export default function Home() {
       </section>
 
       <LogoMarquee />
+
+      {/* Inside the agency */}
+      <section className="section border-b border-line bg-white">
+        <div className="shell">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Inside the agency"
+              title="A small senior team, working in the open."
+              description="Strategy, media, content and analytics sit in the same working sessions. You see the thinking as it happens — not a polished summary three weeks later."
+              action={<ArrowLink href="/about">How the agency works</ArrowLink>}
+            />
+            <PhotoStrip
+              className="mt-10"
+              images={[
+                { ...homeCollage[0], caption: 'Weekly working session' },
+                { ...homeCollage[1], caption: 'Measurement review' },
+                { ...homeCollage[2], caption: 'Planning workshop' },
+              ]}
+            />
+          </Reveal>
+        </div>
+      </section>
 
       {/* Search visibility */}
       <section className="section bg-cream">
@@ -393,7 +417,15 @@ export default function Home() {
               </div>
               <div className="mt-5 divide-y divide-line">
                 {latestBlog.map((post) => (
-                  <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex gap-4 py-4">
+                  <Link key={post.slug} href={`/blog/${post.slug}`} className="group flex items-center gap-4 py-4">
+                    <CoverImage
+                      src={postImage(post.slug).src}
+                      alt={postImage(post.slug).alt}
+                      tone={post.tone}
+                      wash={false}
+                      className="h-16 w-16 shrink-0 rounded-xl"
+                      sizes="64px"
+                    />
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-500">
                         {post.category} · {post.readTime}
@@ -418,7 +450,15 @@ export default function Home() {
               </div>
               <div className="mt-5 divide-y divide-line">
                 {latestArticles.map((article) => (
-                  <Link key={article.slug} href={`/articles/${article.slug}`} className="group flex gap-4 py-4">
+                  <Link key={article.slug} href={`/articles/${article.slug}`} className="group flex items-center gap-4 py-4">
+                    <CoverImage
+                      src={postImage(article.slug).src}
+                      alt={postImage(article.slug).alt}
+                      tone={article.tone}
+                      wash={false}
+                      className="h-16 w-16 shrink-0 rounded-xl"
+                      sizes="64px"
+                    />
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-500">
                         {article.category} · {article.readTime}
@@ -479,10 +519,14 @@ export default function Home() {
                   We work across sectors with different buying cycles, regulation and search behaviour. These are the industries we know best.
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {industries.map((industry) => (
-                    <span key={industry} className="chip">
-                      {industry}
-                    </span>
+                  {industryGuides.map((industry) => (
+                    <Link
+                      key={industry.slug}
+                      href={`/industries/${industry.slug}`}
+                      className="chip hover:border-brand-300 hover:text-brand-700"
+                    >
+                      {industry.shortTitle}
+                    </Link>
                   ))}
                 </div>
                 <Link href="/industries" className="link-arrow mt-6">

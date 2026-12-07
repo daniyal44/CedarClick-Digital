@@ -2,10 +2,12 @@ import Link from 'next/link'
 import { ArrowUpRight, Check, MapPin } from 'lucide-react'
 import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
+import { PhotoStrip } from '../../components/CoverImage'
 import CTASection from '../../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../../components/ui'
 import { roles } from '../../data/roles'
 import { site, values } from '../../data/site'
+import { photos } from '../../data/images'
 
 const hiringSteps = [
   {
@@ -64,6 +66,20 @@ export default function CareersPage() {
           </div>
         }
       />
+
+      <section className="section border-b border-line bg-white">
+        <div className="shell">
+          <Reveal>
+            <PhotoStrip
+              images={[
+                { ...photos.collaboration, caption: 'Remote-first, async-friendly' },
+                { ...photos.workshop, caption: 'Senior people, close to the work' },
+                { ...photos.desk, caption: 'Deep work is protected' },
+              ]}
+            />
+          </Reveal>
+        </div>
+      </section>
 
       <section className="section">
         <div className="shell">

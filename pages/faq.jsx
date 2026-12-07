@@ -7,6 +7,7 @@ import CTASection from '../components/CTASection'
 import { Eyebrow, Reveal } from '../components/ui'
 import { faqs, site } from '../data/site'
 import { getService } from '../data/services'
+import { photos } from '../data/images'
 
 const seo = getService('seo')
 const aeo = getService('answer-engine-optimization')
@@ -89,6 +90,7 @@ export default function FaqPage() {
         title="The questions clients actually ask."
         description="Straight answers, including the awkward ones about price, ownership, timelines and what happens when a channel underperforms."
         breadcrumbs={[{ label: 'FAQ' }]}
+        image={photos.notes}
         aside={
           <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">Still not answered?</p>

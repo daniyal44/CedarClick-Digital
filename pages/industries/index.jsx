@@ -3,9 +3,11 @@ import { ArrowUpRight } from 'lucide-react'
 import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
 import ServiceIcon from '../../components/ServiceIcon'
+import CoverImage from '../../components/CoverImage'
 import CTASection from '../../components/CTASection'
 import { Reveal, SectionHeading } from '../../components/ui'
 import { industries } from '../../data/industries'
+import { industryImage, photos } from '../../data/images'
 import { tone as getTone } from '../../components/tones'
 
 export default function IndustriesPage() {
@@ -21,6 +23,7 @@ export default function IndustriesPage() {
         title="Marketing shaped by how your buyers actually decide."
         description="We work across industries and markets. Sector context changes the buying cycle, the questions people ask and the compliance constraints — not the standard of the work."
         breadcrumbs={[{ label: 'Industries' }]}
+        image={photos.professional}
         actions={
           <Link href="/consultation" className="btn btn-primary">
             Request a consultation
@@ -64,6 +67,13 @@ export default function IndustriesPage() {
                       </span>
                       <ArrowUpRight className="h-4 w-4 text-muted transition-colors group-hover:text-brand-700" aria-hidden="true" />
                     </div>
+                    <CoverImage
+                      src={industryImage(industry.slug).src}
+                      alt={industryImage(industry.slug).alt}
+                      tone={industry.tone}
+                      className="mt-5 aspect-[16/10] rounded-2xl"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
                     <h2 className="mt-5 font-display text-lg font-semibold text-ink group-hover:text-brand-700">
                       {industry.title}
                     </h2>

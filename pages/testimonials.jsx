@@ -5,6 +5,7 @@ import PageHero from '../components/PageHero'
 import CTASection from '../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { commitments, processSteps } from '../data/site'
+import { photos } from '../data/images'
 
 export default function TestimonialsPage() {
   return (
@@ -19,6 +20,7 @@ export default function TestimonialsPage() {
         title="What working with us looks like."
         description="We do not publish invented testimonials, ratings or client logos. These are the standards we commit to, and verified client references are shared during the proposal process with permission."
         breadcrumbs={[{ label: 'Client experience' }]}
+        image={photos.teamMeeting}
         aside={
           <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-amber-50 text-amber-700 ring-1 ring-amber-200">

@@ -1,11 +1,14 @@
 import Link from 'next/link'
-import { ArrowUpRight, CalendarDays, Clock3, ExternalLink, Linkedin, Twitter } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Clock3, ExternalLink } from 'lucide-react'
+import { FaLinkedinIn, FaXTwitter } from 'react-icons/fa6'
 import Seo from './Seo'
 import PostCard from './PostCard'
+import CoverImage from './CoverImage'
 import CTASection from './CTASection'
 import { Avatar, Breadcrumbs, Reveal, SectionHeading } from './ui'
 import { formatDate } from '../lib/format'
 import { site } from '../data/site'
+import { postImage } from '../data/images'
 import { tagToSlug, categoryToSlug } from '../data/taxonomy'
 import { tone as getTone } from './tones'
 
@@ -47,7 +50,7 @@ export default function PostDetail({
 
   return (
     <>
-      <Seo title={post.title} description={post.excerpt} type="article" />
+      <Seo title={post.title} description={post.excerpt} type="article" image={postImage(post.slug).src} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -106,7 +109,7 @@ export default function PostDetail({
                   aria-label="Share this article on LinkedIn"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted transition hover:border-brand-300 hover:text-brand-700"
                 >
-                  <Linkedin className="h-4 w-4" aria-hidden="true" />
+                  <FaLinkedinIn className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
                   href={`https://x.com/intent/tweet?text=${shareText}&url=${encodeURIComponent(shareUrl)}`}
@@ -115,7 +118,7 @@ export default function PostDetail({
                   aria-label="Share this article on X"
                   className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-muted transition hover:border-brand-300 hover:text-brand-700"
                 >
-                  <Twitter className="h-4 w-4" aria-hidden="true" />
+                  <FaXTwitter className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>
@@ -126,6 +129,14 @@ export default function PostDetail({
 
       <section className="section">
         <div className="shell">
+          <CoverImage
+            src={postImage(post.slug).src}
+            alt={postImage(post.slug).alt}
+            tone={post.tone}
+            priority
+            className="mb-12 aspect-[16/9] rounded-4xl border border-line shadow-soft sm:aspect-[2/1]"
+            sizes="(max-width: 1024px) 100vw, 1100px"
+          />
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-14">
             <article className="lg:col-span-8">
               <div className="prose-article max-w-3xl">

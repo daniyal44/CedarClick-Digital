@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import CoverImage from './CoverImage'
 import { tone as getTone } from './tones'
 
 export function Eyebrow({ children, light = false, className = '' }) {
@@ -171,6 +172,7 @@ export function PageHero({
   description,
   actions,
   aside,
+  image,
   breadcrumbs,
   children,
   tone = 'brand',
@@ -194,6 +196,18 @@ export function PageHero({
           </div>
           {aside ? <div className={`lg:col-span-5 ${t.text}`}>{aside}</div> : null}
         </div>
+        {image ? (
+          <div className="mt-10 overflow-hidden rounded-3xl border border-line shadow-soft sm:mt-12">
+            <CoverImage
+              src={image.src}
+              alt={image.alt}
+              tone={tone}
+              priority
+              className="aspect-[16/9] sm:aspect-[21/7]"
+              sizes="(max-width: 1280px) 100vw, 1200px"
+            />
+          </div>
+        ) : null}
         {children}
       </div>
     </section>
