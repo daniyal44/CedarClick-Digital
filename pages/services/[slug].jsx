@@ -5,62 +5,42 @@ import PageHero from '../../components/PageHero'
 import ServiceIcon from '../../components/ServiceIcon'
 import ServiceCard from '../../components/ServiceCard'
 import CoverImage from '../../components/CoverImage'
+import AnswerBox from '../../components/AnswerBox'
+import RelatedReading from '../../components/RelatedReading'
 import FaqList from '../../components/FaqList'
 import CTASection from '../../components/CTASection'
 import { ArrowLink, Eyebrow, Reveal, SectionHeading } from '../../components/ui'
 import { categoryImage } from '../../data/images'
+import { relatedReadingForCategory } from '../../data/related'
+import { industries } from '../../data/industries'
+import { faqNode, serviceNode } from '../../lib/schema'
 import {
   getRelatedServices,
   getService,
-  serviceCount,
   services,
 } from '../../data/services'
-import { site } from '../../data/site'
 import { tone as getTone } from '../../components/tones'
 
-export default function ServiceDetail({ service, related }) {
+export default function ServiceDetail({ service, related, servingIndustries, reading }) {
   const t = getTone(service.tone)
   const categoryHref = `/services/category/${service.categorySlug}`
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Service',
-        name: service.title,
-        serviceType: service.title,
-        description: service.summary,
-        url: `${site.url}/services/${service.slug}`,
-        provider: {
-          '@type': 'ProfessionalService',
-          name: site.name,
-          url: site.url,
-        },
-        areaServed: 'Worldwide',
-        category: service.category,
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: service.faqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.q,
-          acceptedAnswer: { '@type': 'Answer', text: faq.a },
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
-          { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services` },
-          { '@type': 'ListItem', position: 3, name: service.title, item: `${site.url}/services/${service.slug}` },
-        ],
-      },
+      serviceNode({ service, url: `/services/${service.slug}` }),
+      faqNode(service.faqs),
     ],
   }
 
   return (
     <>
-      <Seo title={service.title} description={service.summary} type="website" image={categoryImage(service.categorySlug).src} />
+      <Seo
+        title={`${service.title} Services`}
+        description={service.summary}
+        type="website"
+        image={categoryImage(service.categorySlug).src}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -76,7 +56,6 @@ export default function ServiceDetail({ service, related }) {
             </span>
           </span>
         }
-        description={service.summary}
         breadcrumbs={[
           { label: 'Services', href: '/services' },
           { label: service.category, href: categoryHref },
@@ -145,6 +124,27 @@ export default function ServiceDetail({ service, related }) {
               </div>
             ))}
           </div>
+          <div className="pb-8 sm:pb-10">
+            <AnswerBox
+              id="what-is-this-service"
+              question={`What is ${service.title}?`}
+              answer={`${service.summary} Cedar Click delivers this as a senior-led engagement with a written scope, visible progress and measurement agreed before work begins.`}
+              facts={[
+                ['Category', service.categoryShort],
+                ['Typical timeline', service.timeline],
+                ['Delivery', 'Senior-led, 2–4 people'],
+                ['Investment', 'Scoped per engagement'],
+              ]}
+              note={
+                <>
+                  Reviewed by the Cedar Click editorial team ·{' '}
+                  <Link href="/editorial-policy" className="font-semibold text-brand-700 underline underline-offset-2">
+                    editorial standards
+                  </Link>
+                </>
+              }
+            />
+          </div>
         </div>
       </section>
 
@@ -170,7 +170,7 @@ export default function ServiceDetail({ service, related }) {
               <Reveal>
                 <div className="lg:sticky lg:top-28">
                   <Eyebrow>What is included</Eyebrow>
-                  <h2 className="display-md mt-4">Everything needed to make it real.</h2>
+                  <h2 className="display-md mt-4">What is included in {service.title}?</h2>
                   <p className="mt-5 text-base leading-relaxed text-muted">
                     Not a menu of vague capabilities — the actual artefacts, decisions and handover you receive from this engagement.
                   </p>
@@ -217,7 +217,7 @@ export default function ServiceDetail({ service, related }) {
           <Reveal>
             <SectionHeading
               eyebrow="How it runs"
-              title="A clear path from kickoff to handover."
+              title="How the engagement runs, step by step."
               description="The detail changes per project; the rhythm does not. You always know what is happening this week and what is next."
             />
           </Reveal>
@@ -245,7 +245,7 @@ export default function ServiceDetail({ service, related }) {
               <Reveal>
                 <SectionHeading
                   eyebrow="Questions"
-                  title="The honest answers."
+                  title="Common questions, answered."
                   description="If your question is not here, ask it directly — we answer email within one business day."
                 />
                 <FaqList items={service.faqs} className="mt-8" />
@@ -291,12 +291,40 @@ export default function ServiceDetail({ service, related }) {
         </div>
       </section>
 
+      {reading.length || servingIndustries.length ? (
+        <section className="section border-t border-line bg-cream">
+          <div className="shell">
+            <RelatedReading
+              title={`Guides for ${service.categoryShort}`}
+              description="Deeper reading on the discipline behind this service."
+              links={reading}
+            />
+            {servingIndustries.length ? (
+              <div className="mt-8 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                  Sectors this serves
+                </span>
+                {servingIndustries.map((industry) => (
+                  <Link
+                    key={industry.slug}
+                    href={`/industries/${industry.slug}`}
+                    className="chip hover:border-brand-300 hover:text-brand-700"
+                  >
+                    {industry.shortTitle}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
       <section className="section border-t border-line bg-cream">
         <div className="shell">
           <Reveal>
             <SectionHeading
               eyebrow="Pairs well with"
-              title="Common combinations."
+              title="Which services pair with this one?"
               description="Services that clients frequently combine with this one."
               action={<ArrowLink href={categoryHref}>All {service.categoryShort} services</ArrowLink>}
             />
@@ -338,11 +366,20 @@ export async function getStaticProps({ params }) {
     .filter((item) => item.categorySlug === service.categorySlug && item.slug !== service.slug)
     .slice(0, 3)
 
+  // Computed on the server so article, blog and industry data never ship in
+  // the page's client bundle.
+  const reading = relatedReadingForCategory(service.categorySlug, 4)
+  const servingIndustries = industries
+    .filter((industry) => industry.serviceSlugs.includes(service.slug))
+    .map(({ slug, shortTitle }) => ({ slug, shortTitle }))
+    .slice(0, 6)
+
   return {
     props: {
       service,
       related: related.length ? related : fallback,
-      serviceCount,
+      servingIndustries,
+      reading,
     },
   }
 }

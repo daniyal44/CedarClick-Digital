@@ -6,9 +6,22 @@ import { roles } from '../data/roles'
 import { industries } from '../data/industries'
 import { allTagsFor, categoryToSlug } from '../data/taxonomy'
 import { site } from '../data/site'
+import { categoryImage, industryImage, postImage, projectImage } from '../data/images'
 
-function url(loc, lastmod, changefreq = 'monthly', priority = '0.7') {
-  return `<url><loc>${site.url}${loc}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;')
+}
+
+function url(loc, lastmod, changefreq = 'monthly', priority = '0.7', image) {
+  const imageXml = image
+    ? `<image:image><image:loc>${escapeXml(image.src)}</image:loc><image:title>${escapeXml(image.alt)}</image:title></image:image>`
+    : ''
+  return `<url><loc>${escapeXml(`${site.url}${loc}`)}</loc><lastmod>${lastmod}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority>${imageXml}</url>`
 }
 
 export default function Sitemap() {
@@ -28,6 +41,7 @@ export async function getServerSideProps({ res }) {
     ['/articles', '0.9', 'weekly'],
     ['/glossary', '0.8', 'weekly'],
     ['/about', '0.7', 'monthly'],
+    ['/global', '0.7', 'monthly'],
     ['/why-cedar-click', '0.7', 'monthly'],
     ['/team', '0.6', 'monthly'],
     ['/testimonials', '0.6', 'monthly'],
@@ -51,13 +65,13 @@ export async function getServerSideProps({ res }) {
 
   const entries = [
     ...staticPages.map(([loc, priority, changefreq]) => url(loc, today, changefreq, priority)),
-    ...services.map((service) => url(`/services/${service.slug}`, today, 'monthly', '0.7')),
-    ...serviceCategories.map((category) => url(`/services/category/${category.slug}`, today, 'monthly', '0.6')),
-    ...industries.map((industry) => url(`/industries/${industry.slug}`, today, 'monthly', '0.6')),
-    ...projects.map((project) => url(`/work/${project.slug}`, today, 'monthly', '0.6')),
+    ...services.map((service) => url(`/services/${service.slug}`, today, 'monthly', '0.7', categoryImage(service.categorySlug))),
+    ...serviceCategories.map((category) => url(`/services/category/${category.slug}`, today, 'monthly', '0.6', categoryImage(category.slug))),
+    ...industries.map((industry) => url(`/industries/${industry.slug}`, today, 'monthly', '0.6', industryImage(industry.slug))),
+    ...projects.map((project) => url(`/work/${project.slug}`, today, 'monthly', '0.6', projectImage(project.slug))),
     ...roles.map((role) => url(`/careers/${role.slug}`, today, 'monthly', '0.5')),
-    ...blogPosts.map((post) => url(`/blog/${post.slug}`, post.updated || post.date, 'monthly', '0.7')),
-    ...articles.map((article) => url(`/articles/${article.slug}`, article.updated || article.date, 'monthly', '0.8')),
+    ...blogPosts.map((post) => url(`/blog/${post.slug}`, post.updated || post.date, 'monthly', '0.7', postImage(post.slug))),
+    ...articles.map((article) => url(`/articles/${article.slug}`, article.updated || article.date, 'monthly', '0.8', postImage(article.slug))),
     ...blogCategories.map((category) => url(`/blog/category/${categoryToSlug(category)}`, today, 'monthly', '0.5')),
     ...articleCategories.map((category) => url(`/articles/category/${categoryToSlug(category)}`, today, 'monthly', '0.5')),
     ...allTagsFor('blog').map((tag) => url(`/blog/tag/${tag.slug}`, today, 'monthly', '0.4')),
@@ -65,7 +79,7 @@ export async function getServerSideProps({ res }) {
   ]
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${entries.join('\n')}
 </urlset>`
 

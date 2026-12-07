@@ -9,6 +9,8 @@ export default function AppDocument() {
         <link rel="alternate icon" href="/favicon.svg" />
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <link rel="manifest" href="/site.webmanifest" />
+        <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs site guide" />
         <meta name="application-name" content="Cedar Click" />
         <meta name="apple-mobile-web-app-title" content="Cedar Click" />
         <meta name="theme-color" content="#F8F6F0" />

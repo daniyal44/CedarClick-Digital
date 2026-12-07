@@ -5,32 +5,55 @@ import PageHero from '../../components/PageHero'
 import ServiceIcon from '../../components/ServiceIcon'
 import ServiceCard from '../../components/ServiceCard'
 import CoverImage from '../../components/CoverImage'
+import AnswerBox from '../../components/AnswerBox'
+import RelatedReading from '../../components/RelatedReading'
 import FaqList from '../../components/FaqList'
 import CTASection from '../../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../../components/ui'
 import { getIndustry, industries } from '../../data/industries'
 import { industryImage } from '../../data/images'
+import { relatedReadingForCategory } from '../../data/related'
 import { getService } from '../../data/services'
 import { site } from '../../data/site'
+import { faqNode } from '../../lib/schema'
 import { tone as getTone } from '../../components/tones'
 
-export default function IndustryPage({ industry, services, related }) {
+export default function IndustryPage({ industry, services, related, reading }) {
   const t = getTone(industry.tone)
+  const categoryLinks = [
+    ...new Map(
+      services.map((service) => [
+        service.categorySlug,
+        { slug: service.categorySlug, title: service.categoryShort },
+      ])
+    ).values(),
+  ]
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Service',
-    name: industry.title,
-    serviceType: industry.title,
-    description: industry.description,
-    areaServed: 'Worldwide',
-    provider: { '@type': 'ProfessionalService', name: 'Cedar Click', url: site.url },
-    category: 'Digital marketing',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${site.url}/industries/${industry.slug}#service`,
+        name: industry.title,
+        serviceType: industry.title,
+        description: industry.description,
+        url: `${site.url}/industries/${industry.slug}`,
+        provider: { '@type': 'Organization', '@id': `${site.url}/#organization` },
+        areaServed: 'Worldwide',
+        category: 'Digital marketing',
+      },
+      faqNode(industry.faqs.map(([q, a]) => ({ q, a }))),
+    ],
   }
 
   return (
     <>
-      <Seo title={industry.title} description={industry.description} image={industryImage(industry.slug).src} />
+      <Seo
+        title={`${industry.title} Services`}
+        description={industry.description}
+        image={industryImage(industry.slug).src}
+      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       <PageHero
@@ -78,6 +101,27 @@ export default function IndustryPage({ industry, services, related }) {
               sizes="(max-width: 1280px) 100vw, 1200px"
             />
           </Reveal>
+          <div className="mt-6 sm:mt-8">
+            <AnswerBox
+              id="industry-answer"
+              question={`What does ${industry.title} involve?`}
+              answer={`${industry.intro} The programme is scoped around your buying cycle, compliance constraints and the channels your buyers already use.`}
+              facts={[
+                ['Sector', industry.shortTitle],
+                ['Matched services', `${services.length} core services`],
+                ['Coverage', 'Worldwide'],
+                ['Delivery', 'Senior-led team'],
+              ]}
+              note={
+                <>
+                  Reviewed by the Cedar Click editorial team ·{' '}
+                  <Link href="/editorial-policy" className="font-semibold text-brand-700 underline underline-offset-2">
+                    editorial standards
+                  </Link>
+                </>
+              }
+            />
+          </div>
         </div>
       </section>
 
@@ -153,12 +197,40 @@ export default function IndustryPage({ industry, services, related }) {
         </div>
       </section>
 
+      {reading.length || categoryLinks.length ? (
+        <section className="section border-y border-line bg-white">
+          <div className="shell">
+            <RelatedReading
+              title={`Reading for ${industry.shortTitle} teams`}
+              description="Guides and notes on the disciplines this sector usually needs first."
+              links={reading}
+            />
+            {categoryLinks.length ? (
+              <div className="mt-8 flex flex-wrap items-center gap-2">
+                <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-muted">
+                  Related service categories
+                </span>
+                {categoryLinks.map((category) => (
+                  <Link
+                    key={category.slug}
+                    href={`/services/category/${category.slug}`}
+                    className="chip hover:border-brand-300 hover:text-brand-700"
+                  >
+                    {category.title}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
+
       <section className="section border-y border-line bg-white">
         <div className="shell">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Reveal>
-                <SectionHeading eyebrow="Questions" title="Sector FAQs." description="The practical questions that come up in this market." />
+                <SectionHeading eyebrow="Questions" title={`Common questions about ${industry.shortTitle} marketing.`} description="The practical questions that come up in this market." />
               </Reveal>
             </div>
             <div className="lg:col-span-8">
@@ -214,5 +286,14 @@ export async function getStaticProps({ params }) {
   const services = industry.serviceSlugs.map((slug) => getService(slug)).filter(Boolean)
   const related = industries.filter((item) => item.slug !== industry.slug).slice(0, 6)
 
-  return { props: { industry, services, related } }
+  const categorySlugs = [...new Set(services.map((service) => service.categorySlug))]
+  const reading = [
+    ...new Map(
+      categorySlugs
+        .flatMap((slug) => relatedReadingForCategory(slug, 3))
+        .map((link) => [link.href, link])
+    ).values(),
+  ].slice(0, 4)
+
+  return { props: { industry, services, related, reading } }
 }

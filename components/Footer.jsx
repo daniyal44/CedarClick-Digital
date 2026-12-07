@@ -13,6 +13,7 @@ const columns = [
     title: 'Agency',
     links: [
       { label: 'About', href: '/about' },
+      { label: 'Global coverage', href: '/global' },
       { label: 'Why Cedar Click', href: '/why-cedar-click' },
       { label: 'Work', href: '/work' },
       { label: 'Case study policy', href: '/case-studies' },

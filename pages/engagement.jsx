@@ -86,7 +86,7 @@ export default function EngagementPage() {
   return (
     <>
       <Seo
-        title="How Engagement Works"
+        title="Engagement Models & Pricing Approach"
         description="How Cedar Click scopes marketing engagements: focused sprints, monthly partnerships and embedded teams. No public price list — a written plan and investment figure come after a short diagnostic."
       />
 

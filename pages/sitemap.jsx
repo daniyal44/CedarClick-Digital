@@ -12,6 +12,7 @@ import { articles } from '../data/articles'
 const mainPages = [
   ['/', 'Home'],
   ['/about', 'About'],
+  ['/global', 'Global coverage'],
   ['/why-cedar-click', 'Why Cedar Click'],
   ['/services', 'All services'],
   ['/industries', 'Industries'],

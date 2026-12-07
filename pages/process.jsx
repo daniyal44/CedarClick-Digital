@@ -38,8 +38,26 @@ export default function ProcessPage() {
   return (
     <>
       <Seo
-        title="Process"
+        title="How We Work — Marketing Process"
         description="How Cedar Click delivers marketing: audit, strategy, execution and measurement — with weekly working sessions, a named lead and documented decisions. No black boxes."
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'HowTo',
+            name: 'How Cedar Click runs a growth programme',
+            description:
+              'The four-step delivery rhythm used on Cedar Click engagements: discover and audit, strategy and plan, execute, then measure and scale.',
+            step: processSteps.map((step, index) => ({
+              '@type': 'HowToStep',
+              position: index + 1,
+              name: step.title,
+              text: step.description,
+            })),
+          }),
+        }}
       />
 
       <PageHero

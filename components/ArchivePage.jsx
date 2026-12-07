@@ -20,7 +20,11 @@ export default function ArchivePage({
 }) {
   return (
     <>
-      <Seo title={seoTitle || title} description={seoDescription || description} />
+      <Seo
+        title={seoTitle || title}
+        description={seoDescription || description}
+        pageType="CollectionPage"
+      />
 
       <PageHero
         eyebrow={eyebrow}

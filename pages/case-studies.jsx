@@ -18,7 +18,7 @@ export default function CaseStudiesPage() {
   return (
     <>
       <Seo
-        title="Case Studies"
+        title="Case Study Policy & Standards"
         description="Cedar Click’s case-study policy: verified results only, written client permission, baseline data and clear measurement limitations. Request references during a proposal conversation."
       />
 

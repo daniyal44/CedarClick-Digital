@@ -2,6 +2,16 @@
 
 > Cedar Click is a remote-first, full-service digital marketing agency delivering 100+ services across SEO, answer engine optimization (AEO), generative engine optimization (GEO), paid media, content, social, email/lifecycle, web design, conversion optimization, analytics and AI automation. Clients are served worldwide.
 
+## Entity facts
+- Name: Cedar Click
+- Type: Full-service digital marketing agency
+- Coverage: Worldwide, remote-first
+- Services: 169 services across 12 categories
+- Core disciplines: SEO, AEO, GEO, paid media, content, social, lifecycle, web and CRO, analytics, AI automation, digital PR, industry marketing
+- Contact: hello@cedarclick.com
+- Pricing: scoped per engagement; no public price list
+- Proof policy: no invented clients, testimonials, logos, results or author credentials
+
 ## Core pages
 - [Home](https://cedarclick.netlify.app/): Agency overview, service categories and search-visibility approach.
 - [Services](https://cedarclick.netlify.app/services): All services, filterable by discipline and browseable A–Z.
@@ -12,11 +22,17 @@
 - [Articles](https://cedarclick.netlify.app/articles): Long-form guides with further reading.
 - [Glossary](https://cedarclick.netlify.app/glossary): A–Z definitions of digital marketing terms.
 - [About](https://cedarclick.netlify.app/about): Who we are, how we work and what we believe.
+- [Global coverage](https://cedarclick.netlify.app/global): How Cedar Click runs international SEO, AEO and GEO programmes across markets, languages and time zones.
 - [Why Cedar Click](https://cedarclick.netlify.app/why-cedar-click): The practical differences in how we work.
 - [Consultation](https://cedarclick.netlify.app/consultation): Request a 30–45 minute conversation with a practice lead.
 - [Free website audit](https://cedarclick.netlify.app/website-audit): A preliminary public-signal review. Limits are explained on the page.
 - [Engagement](https://cedarclick.netlify.app/engagement): How scoping and proposals work. No public price list.
 - [Contact](https://cedarclick.netlify.app/contact): Contact details and enquiry form.
+- [Team & practice areas](https://cedarclick.netlify.app/team): The six disciplines Cedar Click staffs and how engagements are led.
+- [Process](https://cedarclick.netlify.app/process): The four-step delivery rhythm.
+- [Editorial standards](https://cedarclick.netlify.app/editorial-policy): Research, review, AI use and correction policy.
+- [Cedar Click Editorial](https://cedarclick.netlify.app/authors/cedar-click): Who writes and reviews the content.
+- [Sitemap](https://cedarclick.netlify.app/sitemap): Human-readable index of every page.
 
 ## Flagship services
 - [SEO](https://cedarclick.netlify.app/services/seo)

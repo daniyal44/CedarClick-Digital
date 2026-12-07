@@ -8,13 +8,24 @@ import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { faqs, site } from '../data/site'
 import { photos } from '../data/images'
+import { faqNode } from '../lib/schema'
 
 export default function ContactPage() {
   return (
     <>
       <Seo
-        title="Contact"
+        title="Contact Cedar Click"
         description="Talk to Cedar Click about SEO, AEO, GEO, paid media, content, social, web or a full growth programme. A senior lead replies within one business day."
+        pageType="ContactPage"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [faqNode(faqs.slice(0, 4))],
+          }),
+        }}
       />
 
       <PageHero

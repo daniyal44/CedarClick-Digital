@@ -11,7 +11,7 @@ export default function TestimonialsPage() {
   return (
     <>
       <Seo
-        title="Client Experience"
+        title="Client Experience Standards"
         description="How Cedar Click works with clients: named senior leads, written scope, account ownership, plain reporting and a strict no-invented-proof policy. Verified references available on request."
       />
 

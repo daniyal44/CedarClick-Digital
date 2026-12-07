@@ -7,6 +7,7 @@ import { Breadcrumbs, Eyebrow, Reveal, SectionHeading } from '../../components/u
 import { getRole, roles } from '../../data/roles'
 import { site } from '../../data/site'
 import { photos } from '../../data/images'
+import { breadcrumbNode } from '../../lib/schema'
 
 export default function RolePage({ role, otherRoles }) {
   const applyHref = `mailto:${site.email}?subject=${encodeURIComponent(`Open application — ${role.title}`)}`
@@ -14,6 +15,21 @@ export default function RolePage({ role, otherRoles }) {
   return (
     <>
       <Seo title={`${role.title} — Role profile`} description={role.summary} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              breadcrumbNode([
+                { name: 'Home', url: '/' },
+                { name: 'Careers', url: '/careers' },
+                { name: role.title, url: `/careers/${role.slug}` },
+              ]),
+            ],
+          }),
+        }}
+      />
 
       <section className="relative overflow-hidden border-b border-line bg-cream-soft">
         <div className="pointer-events-none absolute inset-0 paper-texture" aria-hidden="true" />

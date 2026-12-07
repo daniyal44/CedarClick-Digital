@@ -18,6 +18,7 @@ import {
 } from '../../data/services'
 import { faqs, growthPillars, processSteps } from '../../data/site'
 import { photos } from '../../data/images'
+import { faqNode, itemListNode } from '../../lib/schema'
 
 const models = [
   {
@@ -83,11 +84,30 @@ export default function ServicesPage() {
       <Seo
         title={`${serviceCount} Digital Marketing Services`}
         description={`Explore ${serviceCount} digital marketing services from Cedar Click: SEO, AEO, GEO, paid media, content, social, email, web, analytics and more. No public price list — every engagement is scoped around the outcome.`}
+        pageType="CollectionPage"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              faqNode(faqs.slice(0, 4)),
+              itemListNode({
+                name: 'Cedar Click service categories',
+                items: serviceCategories.map((category) => ({
+                  name: category.title,
+                  url: `/services/category/${category.slug}`,
+                })),
+              }),
+            ],
+          }),
+        }}
       />
 
       <PageHero
         eyebrow="Services"
-        title={`${serviceCount} ways to grow. One accountable team.`}
+        title={`${serviceCount} digital marketing services. One accountable team.`}
         description="Search, paid media, content, social, web, lifecycle and analytics — organised around the business problem, not the agency org chart. Start with one channel or build a full growth programme. We work with local businesses, e-commerce stores, SaaS teams, professional practices and multi-location brands."
         breadcrumbs={[{ label: 'Services' }]}
         image={photos.marketing}

@@ -9,6 +9,7 @@ import CTASection from '../../components/CTASection'
 import { Avatar, Reveal, SectionHeading } from '../../components/ui'
 import { formatDate } from '../../lib/format'
 import { postImage, photos } from '../../data/images'
+import { itemListNode } from '../../lib/schema'
 import { articleCategories, articles } from '../../data/articles'
 import { site } from '../../data/site'
 import { allTagsFor, tagsFor } from '../../data/taxonomy'
@@ -39,13 +40,31 @@ export default function ArticlesPage() {
   return (
     <>
       <Seo
-        title="Articles & Guides"
+        title="Digital Marketing Articles & Guides"
         description="In-depth digital marketing guides from Cedar Click: SEO, AEO, GEO, content strategy, paid media, CRO, lifecycle, analytics and brand. Updated for 2026."
+        pageType="CollectionPage"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              itemListNode({
+                name: 'Cedar Click articles and guides',
+                items: articles.map((article) => ({
+                  name: article.title,
+                  url: `/articles/${article.slug}`,
+                })),
+              }),
+            ],
+          }),
+        }}
       />
 
       <PageHero
         eyebrow="Articles · Deep dives"
-        title="The long version, written to be used."
+        title="Digital marketing guides, written to be used."
         description="Practical guides on the disciplines behind the work: search visibility, paid media, content, conversion, lifecycle and measurement. Each one is updated when the landscape changes."
         breadcrumbs={[{ label: 'Articles' }]}
         image={photos.writing}

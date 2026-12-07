@@ -9,6 +9,7 @@ import { Avatar, Breadcrumbs, Reveal, SectionHeading } from './ui'
 import { formatDate } from '../lib/format'
 import { site } from '../data/site'
 import { postImage } from '../data/images'
+import { ORG_ID, WEBSITE_ID, breadcrumbNode } from '../lib/schema'
 import { tagToSlug, categoryToSlug } from '../data/taxonomy'
 import { tone as getTone } from './tones'
 
@@ -37,20 +38,53 @@ export default function PostDetail({
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: post.title,
-    description: post.excerpt,
-    datePublished: post.date,
-    dateModified: post.updated || post.date,
-    author: { '@type': 'Person', name: post.author },
-    publisher: { '@type': 'Organization', name: site.name, url: site.url },
-    mainEntityOfPage: shareUrl,
-    articleSection: post.category,
+    '@graph': [
+      {
+        '@type': 'Article',
+        '@id': `${shareUrl}#article`,
+        headline: post.title,
+        description: post.excerpt,
+        image: [postImage(post.slug).src],
+        datePublished: post.date,
+        dateModified: post.updated || post.date,
+        author: {
+          '@type': 'Organization',
+          name: post.author,
+          url: `${site.url}/authors/cedar-click`,
+        },
+        publisher: { '@id': ORG_ID },
+        isPartOf: { '@id': WEBSITE_ID },
+        mainEntityOfPage: shareUrl,
+        articleSection: post.category,
+        ...(tags.length ? { keywords: tags.join(', ') } : {}),
+        ...(sources.length ? { citation: sources.map((source) => source.href) } : {}),
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.prose-article'],
+        },
+      },
+      breadcrumbNode([
+        { name: 'Home', url: '/' },
+        { name: sectionLabel, url: sectionHref },
+        { name: post.category, url: `${sectionHref}/category/${categoryToSlug(post.category)}` },
+        { name: post.title, url: shareUrl },
+      ]),
+    ],
   }
 
   return (
     <>
-      <Seo title={post.title} description={post.excerpt} type="article" image={postImage(post.slug).src} />
+      <Seo
+        title={post.title}
+        description={post.excerpt}
+        type="article"
+        image={postImage(post.slug).src}
+        publishedTime={post.date}
+        modifiedTime={post.updated || post.date}
+        section={post.category}
+        tags={tags}
+        author={{ name: post.author }}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

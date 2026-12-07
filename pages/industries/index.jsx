@@ -8,6 +8,7 @@ import CTASection from '../../components/CTASection'
 import { Reveal, SectionHeading } from '../../components/ui'
 import { industries } from '../../data/industries'
 import { industryImage, photos } from '../../data/images'
+import { itemListNode } from '../../lib/schema'
 import { tone as getTone } from '../../components/tones'
 
 export default function IndustriesPage() {
@@ -16,6 +17,24 @@ export default function IndustriesPage() {
       <Seo
         title="Industries We Serve"
         description="Cedar Click works with real estate, healthcare, SaaS, e-commerce, education, finance, hospitality, professional services, manufacturing, nonprofits, travel and startups worldwide."
+        pageType="CollectionPage"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              itemListNode({
+                name: 'Industries served by Cedar Click',
+                items: industries.map((industry) => ({
+                  name: industry.title,
+                  url: `/industries/${industry.slug}`,
+                })),
+              }),
+            ],
+          }),
+        }}
       />
 
       <PageHero

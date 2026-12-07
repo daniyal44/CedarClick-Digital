@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
 import CoverImage from './CoverImage'
+import { breadcrumbNode } from '../lib/schema'
 import { tone as getTone } from './tones'
 
 export function Eyebrow({ children, light = false, className = '' }) {
@@ -179,8 +180,26 @@ export function PageHero({
   className = '',
 }) {
   const t = getTone(tone)
+  const crumbLd = breadcrumbs
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          breadcrumbNode([
+            { name: 'Home', url: '/' },
+            ...breadcrumbs.map((item) => ({ name: item.label, url: item.href })),
+          ]),
+        ],
+      }
+    : null
+
   return (
     <section className={`relative overflow-hidden border-b border-line bg-cream-soft ${className}`}>
+      {crumbLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbLd) }}
+        />
+      ) : null}
       <div className="pointer-events-none absolute inset-0 paper-texture" aria-hidden="true" />
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-brand-100/70" aria-hidden="true" />
       <div className="pointer-events-none absolute -bottom-32 right-24 h-64 w-64 rounded-full bg-amber-100/30 blur-3xl" aria-hidden="true" />

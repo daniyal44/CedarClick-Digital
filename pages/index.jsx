@@ -4,6 +4,7 @@ import Seo from '../components/Seo'
 import HeroPanel from '../components/HeroPanel'
 import LogoMarquee from '../components/LogoMarquee'
 import CoverImage, { PhotoStrip } from '../components/CoverImage'
+import FaqList from '../components/FaqList'
 import ServiceCard from '../components/ServiceCard'
 import ProjectCard from '../components/ProjectCard'
 import CTASection from '../components/CTASection'
@@ -21,62 +22,32 @@ import { glossaryTerms } from '../data/glossary'
 import { homeCollage, postImage } from '../data/images'
 import {
   commitments,
+  faqs,
   growthPillars,
   principles,
   processSteps,
-  site,
   stats,
 } from '../data/site'
 import { industries as industryGuides } from '../data/industries'
+import { faqNode } from '../lib/schema'
 import { tone as getTone } from '../components/tones'
-
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'ProfessionalService',
-      name: site.name,
-      description: site.description,
-      url: site.url,
-      email: site.email,
-      areaServed: 'Worldwide',
-      knowsAbout: [
-        'Search engine optimization',
-        'Answer engine optimization',
-        'Generative engine optimization',
-        'Paid media',
-        'Content marketing',
-        'Social media marketing',
-        'Email marketing',
-        'Conversion rate optimization',
-        'Marketing analytics',
-      ],
-      sameAs: site.socials.map((social) => social.href),
-    },
-    {
-      '@type': 'WebSite',
-      name: site.name,
-      url: site.url,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: `${site.url}/services?q={search_term_string}`,
-        'query-input': 'required name=search_term_string',
-      },
-    },
-  ],
-}
 
 export default function Home() {
   const featuredProjects = projects.filter((project) => project.featured).slice(0, 3)
   const latestBlog = blogPosts.slice(0, 3)
   const latestArticles = articles.slice(0, 3)
+  const homeFaqs = faqs.slice(0, 5)
+  const homeFaqLd = { '@context': 'https://schema.org', '@graph': [faqNode(homeFaqs)] }
 
   return (
     <>
-      <Seo description={site.description} />
+      <Seo
+        title="Digital Marketing Agency"
+        description={`Full-service digital marketing agency: ${serviceCount} services across SEO, AEO, GEO, paid media, content, social, web and analytics. Senior-led and worldwide.`}
+      />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(homeFaqLd) }}
       />
 
       {/* Hero */}
@@ -103,8 +74,8 @@ export default function Home() {
               </div>
 
               <h1 className="display-xl mt-6 relative inline-block">
-                Digital marketing
-                <br className="hidden sm:block" /> that{' '}
+                A digital marketing
+                <br className="hidden sm:block" /> agency that{' '}
                 <span className="accent-underline">clicks</span>.
                 <span className="absolute top-1/2 -right-6 text-amber-400 text-xs font-bold opacity-60 transform -translate-y-1/2"></span>
               </h1>
@@ -533,6 +504,29 @@ export default function Home() {
                   Industry marketing services
                   <ArrowUpRight aria-hidden="true" />
                 </Link>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ — answer-engine surface */}
+      <section className="section bg-cream">
+        <div className="shell">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-4">
+              <Reveal>
+                <SectionHeading
+                  eyebrow="Questions"
+                  title="What buyers ask first."
+                  description="Straight answers on scope, ownership, pricing and proof — the questions that usually decide whether a conversation is worth having."
+                  action={<ArrowLink href="/faq">All FAQs</ArrowLink>}
+                />
+              </Reveal>
+            </div>
+            <div className="lg:col-span-8">
+              <Reveal delay={80}>
+                <FaqList items={homeFaqs} />
               </Reveal>
             </div>
           </div>

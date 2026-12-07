@@ -9,6 +9,7 @@ import CTASection from '../../components/CTASection'
 import { Reveal, SectionHeading } from '../../components/ui'
 import { projectCategories, projects } from '../../data/projects'
 import { photos } from '../../data/images'
+import { itemListNode } from '../../lib/schema'
 
 const categories = ['All', ...projectCategories]
 
@@ -35,6 +36,24 @@ export default function WorkPage() {
       <Seo
         title="Work & Engagement Models"
         description="How Cedar Click structures search, paid media, lifecycle, content, local SEO, reputation and web engagements. These are illustrative models — not invented client results."
+        pageType="CollectionPage"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              itemListNode({
+                name: 'Cedar Click engagement models',
+                items: projects.map((project) => ({
+                  name: project.title,
+                  url: `/work/${project.slug}`,
+                })),
+              }),
+            ],
+          }),
+        }}
       />
 
       <PageHero

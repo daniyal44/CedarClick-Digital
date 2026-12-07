@@ -8,6 +8,7 @@ import FaqList from '../components/FaqList'
 import { Eyebrow, Reveal, SectionHeading } from '../components/ui'
 import { site } from '../data/site'
 import { photos } from '../data/images'
+import { faqNode } from '../lib/schema'
 
 const auditCovers = [
   {
@@ -63,8 +64,17 @@ export default function WebsiteAuditPage() {
   return (
     <>
       <Seo
-        title="Free Website Audit"
+        title="Free Website Audit Service"
         description="Request a free preliminary website audit from Cedar Click: technical health, content and intent, search visibility, measurement quality and conversion basics. No obligation."
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [faqNode(auditFaqs)],
+          }),
+        }}
       />
 
       <PageHero

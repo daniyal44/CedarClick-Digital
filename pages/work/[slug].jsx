@@ -6,10 +6,21 @@ import CTASection from '../../components/CTASection'
 import { Breadcrumbs, Eyebrow, Reveal, SectionHeading } from '../../components/ui'
 import { getProject, projects } from '../../data/projects'
 import { projectImage } from '../../data/images'
+import { breadcrumbNode } from '../../lib/schema'
 import { tone as getTone } from '../../components/tones'
 
 export default function ProjectPage({ project, nextProject }) {
   const t = getTone(project.tone)
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      breadcrumbNode([
+        { name: 'Home', url: '/' },
+        { name: 'Work', url: '/work' },
+        { name: project.title, url: `/work/${project.slug}` },
+      ]),
+    ],
+  }
 
   return (
     <>
@@ -18,6 +29,11 @@ export default function ProjectPage({ project, nextProject }) {
         description={project.summary}
         type="article"
         image={projectImage(project.slug).src}
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <section className="relative overflow-hidden border-b border-line bg-cream-soft">

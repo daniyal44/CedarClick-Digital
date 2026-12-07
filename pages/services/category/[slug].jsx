@@ -5,15 +5,34 @@ import PageHero from '../../../components/PageHero'
 import ServiceCard from '../../../components/ServiceCard'
 import ServiceIcon from '../../../components/ServiceIcon'
 import CoverImage from '../../../components/CoverImage'
+import AnswerBox from '../../../components/AnswerBox'
+import RelatedReading from '../../../components/RelatedReading'
 import FaqList from '../../../components/FaqList'
 import CTASection from '../../../components/CTASection'
 import { Eyebrow, Reveal, SectionHeading } from '../../../components/ui'
 import { categoryImage } from '../../../data/images'
+import { relatedReadingForCategory } from '../../../data/related'
 import { getCategory, serviceCategories, servicesByCategory } from '../../../data/services'
+import { faqNode, itemListNode } from '../../../lib/schema'
 import { tone as getTone } from '../../../components/tones'
 
-export default function ServiceCategoryPage({ category, services, otherCategories }) {
+export default function ServiceCategoryPage({ category, services, otherCategories, reading }) {
   const t = getTone(category.tone)
+  const faqs = category.faqs.map(([q, a]) => ({ q, a }))
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      itemListNode({
+        name: `${category.title} services`,
+        items: services.map((service) => ({
+          name: service.title,
+          url: `/services/${service.slug}`,
+        })),
+      }),
+      faqNode(faqs),
+    ],
+  }
 
   return (
     <>
@@ -21,6 +40,12 @@ export default function ServiceCategoryPage({ category, services, otherCategorie
         title={`${category.title} Services`}
         description={`${category.description} Explore ${services.length} ${category.title.toLowerCase()} services from Cedar Click.`}
         image={categoryImage(category.slug).src}
+        pageType="CollectionPage"
+      />
+
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <PageHero
@@ -66,6 +91,27 @@ export default function ServiceCategoryPage({ category, services, otherCategorie
               sizes="(max-width: 1280px) 100vw, 1200px"
             />
           </Reveal>
+          <div className="mt-6 sm:mt-8">
+            <AnswerBox
+              id="category-answer"
+              question={`What does ${category.title} cover?`}
+              answer={`${category.description} This category currently contains ${services.length} services, each with its own scope, process and measured outcomes.`}
+              facts={[
+                ['Services', `${services.length} in this category`],
+                ['Typical fit', 'Businesses with a clear growth constraint'],
+                ['Delivery', 'Senior-led, one accountable lead'],
+                ['Investment', 'Scoped per engagement'],
+              ]}
+              note={
+                <>
+                  Reviewed by the Cedar Click editorial team ·{' '}
+                  <Link href="/editorial-policy" className="font-semibold text-brand-700 underline underline-offset-2">
+                    editorial standards
+                  </Link>
+                </>
+              }
+            />
+          </div>
         </div>
       </section>
 
@@ -113,12 +159,24 @@ export default function ServiceCategoryPage({ category, services, otherCategorie
         </div>
       </section>
 
+      {reading.length ? (
+        <section className="section border-y border-line bg-white">
+          <div className="shell">
+            <RelatedReading
+              title={`Reading for ${category.shortTitle}`}
+              description="Guides and notes that pair with this discipline."
+              links={reading}
+            />
+          </div>
+        </section>
+      ) : null}
+
       <section className="section">
         <div className="shell">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Reveal>
-                <SectionHeading eyebrow="Questions" title="Category FAQs." description={category.tagline} />
+                <SectionHeading eyebrow="Questions" title={`Common questions about ${category.shortTitle}.`} description={category.tagline} />
               </Reveal>
             </div>
             <div className="lg:col-span-8">
@@ -198,6 +256,7 @@ export async function getStaticProps({ params }) {
       },
       services: (group ? group.services : []).map(toServiceCardProps),
       otherCategories,
+      reading: relatedReadingForCategory(category.slug, 4),
     },
   }
 }

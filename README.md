@@ -81,6 +81,7 @@ The link audit is dependency-free (`scripts/check-links.mjs`) and exits non-zero
 
 - `/` — Home
 - `/about` — About
+- `/global` — International coverage and cross-border search programmes
 - `/why-cedar-click` — Why Cedar Click
 - `/team` — Practice areas
 - `/process` — Process
@@ -190,12 +191,35 @@ Photography is centralised in **`data/images.js`** and rendered through **`compo
 
 ## 7. SEO, AEO, GEO and Search Console
 
-- Metadata, canonical URLs, Open Graph and Twitter tags: `components/Seo.jsx` (default share image is the 1200 × 630 `socialImage`).
-- Structured data: `ProfessionalService` + `WebSite` (home), `Service` + `FAQPage` + `BreadcrumbList` (services), `Article` (blog/articles), `DefinedTermSet` (glossary), `FAQPage` (FAQ).
+The site is optimised as one visibility programme: classic search (SEO), direct answers (AEO) and generative engines (GEO).
+
+**Metadata and page types**
+
+- `components/Seo.jsx` renders the title (length-aware brand suffix), a 158-character clamped description, canonical URL, robots directives, Open Graph/Twitter tags, article dates, section and tags, plus a `WebPage` JSON-LD node on every page.
+- Collection hubs use `CollectionPage`; About and Contact use `AboutPage` and `ContactPage`; the FAQ uses `FAQPage`.
+
+**Entity graph (GEO)**
+
+- `lib/schema.js` defines stable `@id`s for the organisation and website.
+- `pages/_app.jsx` renders one `Organization` + `WebSite` graph on every page, including `knowsAbout`, `areaServed`, `contactPoint` and a search action. This is what lets answer engines resolve “Cedar Click” to one entity.
+- Article schema includes author URL, publisher `@id`, `citation` links, keywords, dates and speakable selectors.
+
+**Answer engine optimisation (AEO)**
+
+- `components/AnswerBox.jsx` adds a visible “short answer” block to every service, service category and industry page: a question-led H2, a direct answer, key facts and an editorial-review note. The block is exposed through `SpeakableSpecification`.
+- `FAQPage` schema is emitted on the service, category, industry, FAQ, home, contact, services, consultation and website-audit pages — always matching FAQs that are visibly on the page.
+- `ItemList` schema lists category services; the process page emits `HowTo`; the glossary emits `DefinedTermSet` with every definition.
+
+**Crawl, linking and discovery**
+
 - `pages/sitemap-index.xml.jsx` generates the XML sitemap from the same data that builds the routes. `public/sitemap.xml` is the static index.
 - `public/robots.txt` allows standard crawlers and major AI/answer-engine crawlers.
-- `public/llms.txt` is an assistant-readable map of the site and its proof/pricing policy.
-- Breadcrumbs, human-readable `/sitemap`, A–Z glossary and internal links across services, categories, industries and editorial content.
+- `public/llms.txt` is an assistant-readable map with entity facts, core pages, flagship services and the pricing/proof policy.
+- `data/related.js` powers “Related reading” blocks on service, category and industry pages, connecting commercial pages to guides and notes.
+- Service pages also link back to the industries that use them; industry pages link to their service categories and relevant guides.
+- Breadcrumbs are rendered visually and as `BreadcrumbList` schema; the human-readable `/sitemap` indexes every route.
+
+**International SEO, indexation and competitor benchmarking:** see `docs/international-seo-plan.md`. It covers hreflang decisions, the indexation checklist, keyword/intent clusters, a competitor scoring matrix, the AI-answer prompt panel and a 90-day execution plan.
 
 ### Google Search Console verification
 

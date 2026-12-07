@@ -9,6 +9,7 @@ import CTASection from '../../components/CTASection'
 import { Avatar, Reveal, SectionHeading } from '../../components/ui'
 import { formatDate } from '../../lib/format'
 import { postImage, photos } from '../../data/images'
+import { itemListNode } from '../../lib/schema'
 import { blogCategories, blogPosts } from '../../data/blog'
 import { site } from '../../data/site'
 import { allTagsFor, tagsFor } from '../../data/taxonomy'
@@ -39,13 +40,31 @@ export default function BlogPage() {
   return (
     <>
       <Seo
-        title="Blog"
+        title="Digital Marketing Blog & Notes"
         description="Cedar Click’s marketing blog: the latest search, AI visibility, paid media, content and analytics updates — written by the team doing the work."
+        pageType="CollectionPage"
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+              itemListNode({
+                name: 'Cedar Notes — the Cedar Click blog',
+                items: blogPosts.map((post) => ({
+                  name: post.title,
+                  url: `/blog/${post.slug}`,
+                })),
+              }),
+            ],
+          }),
+        }}
       />
 
       <PageHero
         eyebrow="Cedar Notes · Blog"
-        title="What changed this week, and what to do about it."
+        title="Marketing notes: what changed this week."
         description="Short, current notes on search, AI answers, paid media, content and measurement. Written for operators who need to make a decision, not collect another newsletter."
         breadcrumbs={[{ label: 'Blog' }]}
         image={photos.notes}

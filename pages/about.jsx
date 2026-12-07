@@ -15,8 +15,9 @@ export default function AboutPage() {
   return (
     <>
       <Seo
-        title="About the agency"
-        description="Cedar Click is a remote-first, full-service digital marketing agency delivering 100+ services across SEO, AEO, GEO, paid media, content, social, web and analytics to clients worldwide."
+        title="About Cedar Click — Digital Marketing Agency"
+        description="Cedar Click is a remote-first digital marketing agency delivering 169 services across SEO, AEO, GEO, paid media, content, social, web and analytics worldwide."
+        pageType="AboutPage"
       />
 
       <PageHero
@@ -170,6 +171,10 @@ export default function AboutPage() {
               <span className="chip-light">Worldwide clients</span>
               <span className="chip-light">Flexible time zones</span>
             </div>
+            <Link href="/global" className="link-arrow mt-6 text-amber-300 hover:text-amber-200">
+              How we run international programmes
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
           </div>
           <div className="lg:col-span-5">
             <div className="grid grid-cols-2 gap-6 rounded-3xl border border-white/10 bg-white/5 p-7 backdrop-blur">

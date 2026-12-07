@@ -13,6 +13,7 @@ import {
 import { getService } from '../data/services'
 import { site } from '../data/site'
 import { photos } from '../data/images'
+import { ORG_ID } from '../lib/schema'
 
 export default function GlossaryPage() {
   const [query, setQuery] = useState('')
@@ -40,15 +41,23 @@ export default function GlossaryPage() {
 
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'DefinedTermSet',
-    name: 'Cedar Click Digital Marketing Glossary',
-    description: 'An A–Z glossary of digital marketing terms covering SEO, AEO, GEO, paid media, content, analytics and more.',
-    url: `${site.url}/glossary`,
-    hasDefinedTerm: glossaryTerms.map((term) => ({
-      '@type': 'DefinedTerm',
-      name: term.term,
-      description: term.definition,
-    })),
+    '@graph': [
+      {
+        '@type': 'DefinedTermSet',
+        '@id': `${site.url}/glossary#definedtermset`,
+        name: 'Cedar Click Digital Marketing Glossary',
+        description: 'An A–Z glossary of digital marketing terms covering SEO, AEO, GEO, paid media, content, analytics and more.',
+        url: `${site.url}/glossary`,
+        inLanguage: 'en',
+        publisher: { '@id': ORG_ID },
+        hasDefinedTerm: glossaryTerms.map((term) => ({
+          '@type': 'DefinedTerm',
+          name: term.term,
+          description: term.definition,
+          inDefinedTermSet: `${site.url}/glossary#definedtermset`,
+        })),
+      },
+    ],
   }
 
   return (
