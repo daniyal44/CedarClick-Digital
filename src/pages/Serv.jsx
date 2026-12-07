@@ -167,20 +167,6 @@ const currencies = [
   { code: "RUB", symbol: "₽", name: "Russian Ruble", rate: 73 }
 ];
 
-// Country options
-const countries = [
-  { code: "US", name: "United States", flag: "🇺🇸" },
-  { code: "GB", name: "United Kingdom", flag: "🇬🇧" },
-  { code: "CA", name: "Canada", flag: "🇨🇦" },
-  { code: "AU", name: "Australia", flag: "🇦🇺" },
-  { code: "DE", name: "Germany", flag: "🇩🇪" },
-  { code: "FR", name: "France", flag: "🇫🇷" },
-  { code: "JP", name: "Japan", flag: "🇯🇵" },
-  { code: "CN", name: "China", flag: "🇨🇳" },
-  { code: "IN", name: "India", flag: "🇮🇳" },
-  { code: "BR", name: "Brazil", flag: "🇧🇷" }
-];
-
 // Simple fallback image (data URI)
 const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(
   `<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'><rect width='100%' height='100%' fill='#f3f4f6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='#9ca3af' font-family='Arial, Helvetica, sans-serif' font-size='20'>Image unavailable</text></svg>`
@@ -256,10 +242,9 @@ export default function Services() {
   const [selectedService, setSelectedService] = useState(null);
   const [showCheckout, setShowCheckout] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState("card");
-  const [selectedCurrency, setSelectedCurrency] = useState("USD");
-  const [selectedCountry, setSelectedCountry] = useState("US");
+  const [selectedCurrency] = useState("USD");
   const [reviews, setReviews] = useState({});
-  const [sortBy, setSortBy] = useState("popular");
+  const [sortBy] = useState("popular");
   const [toasts, setToasts] = useState([]);
   const navigate = useNavigate();
 
@@ -326,7 +311,7 @@ export default function Services() {
   function addToCart(service) {
     setCart(prev => {
       const next = [...prev, service];
-      try { localStorage.setItem('mdk_cart', JSON.stringify(next)); } catch(e){}
+      try { localStorage.setItem('mdk_cart', JSON.stringify(next)); } catch { /* persistence is best-effort */ }
       return next;
     });
     pushToast(`${service.title} added to order`, "success");
@@ -335,7 +320,7 @@ export default function Services() {
   function removeFromCart(index) {
     setCart(prev => {
       const next = prev.filter((_, i) => i !== index);
-      try { localStorage.setItem('mdk_cart', JSON.stringify(next)); } catch(e){}
+      try { localStorage.setItem('mdk_cart', JSON.stringify(next)); } catch { /* persistence is best-effort */ }
       return next;
     });
   }
@@ -413,7 +398,7 @@ export default function Services() {
       const list = prev[serviceId] ? [...prev[serviceId]] : [];
       list.unshift({ name, rating, text, date: new Date().toISOString() });
       const next = { ...prev, [serviceId]: list };
-      try { localStorage.setItem('mdk_reviews', JSON.stringify(next)); } catch(e){}
+      try { localStorage.setItem('mdk_reviews', JSON.stringify(next)); } catch { /* persistence is best-effort */ }
       return next;
     });
   }
@@ -423,11 +408,11 @@ export default function Services() {
     try {
       const stored = localStorage.getItem('mdk_cart');
       if (stored) setCart(JSON.parse(stored));
-    } catch (e) {}
+    } catch { /* ignore unreadable storage */ }
     try {
       const rev = localStorage.getItem('mdk_reviews');
       if (rev) setReviews(JSON.parse(rev));
-    } catch (e) {}
+    } catch { /* ignore unreadable storage */ }
   }, []);
 
   function renderStars(rating) {

@@ -33,7 +33,9 @@ function loadFromStorage() {
 function saveToStorage(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-  } catch {}
+  } catch {
+    // Persistence is best-effort; quota or privacy errors keep state in memory.
+  }
 }
 
 export function ClientsDataProvider({ children }) {

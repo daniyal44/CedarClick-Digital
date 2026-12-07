@@ -7,13 +7,8 @@ import './ContactUs.css';
 import Navbar from './Navbar';
 
 const ContactUs = () => {
-  // Navigation state
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
   // Dark mode state
-  const [darkMode, setDarkMode] = useState(
-    localStorage.getItem('darkMode') === 'true'
-  );
+  const [darkMode] = useState(localStorage.getItem('darkMode') === 'true');
 
   // Form state
   const [currentStep, setCurrentStep] = useState(1);
@@ -33,8 +28,8 @@ const ContactUs = () => {
   // Voice recording state
   const [isRecording, setIsRecording] = useState(false);
   const [recordingTime, setRecordingTime] = useState(0);
-  const [audioChunks, setAudioChunks] = useState([]);
   const mediaRecorderRef = useRef(null);
+  const [, setAudioChunks] = useState([]);
 
   // UI state
   const [showChat, setShowChat] = useState(false);
@@ -54,14 +49,6 @@ const ContactUs = () => {
     subject: '',
     message: ''
   });
-
-  // Toggle dark mode
-  const toggleDarkMode = () => {
-    const newDarkMode = !darkMode;
-    setDarkMode(newDarkMode);
-    localStorage.setItem('darkMode', newDarkMode);
-    document.body.classList.toggle('dark-mode', newDarkMode);
-  };
 
   // Handle form input changes
   const handleInputChange = (e) => {

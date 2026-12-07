@@ -253,13 +253,6 @@ export default function Billing() {
     
     // Simulate API Call for demo purposes
     try {
-        // Prepare payload (keep existing logic structure)
-        const payload = { 
-            orderId, 
-            methodId: paymentMethod,
-            paymentData: { ...formData, cardNumber: formData.cardNumber.replace(/\s/g, '') }
-        };
-        
         // This is where you would await fetch(`${API_BASE}/api/payments/sessions`...
         // For visual demo, we simulate a delay
         await new Promise(r => setTimeout(r, 2000));
@@ -267,7 +260,7 @@ export default function Billing() {
         pushToast('Success', 'Payment successful! Redirecting...', 'info');
         setTimeout(() => navigate('/services'), 2000);
 
-    } catch (err) {
+    } catch {
         pushToast('Error', 'Payment processing failed', 'error');
     } finally {
         setProcessing(false);

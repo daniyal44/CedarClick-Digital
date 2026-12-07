@@ -1,5 +1,4 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useMemo } from 'react';
 import Navbar from './Navbar';
 
 const StatsCard = ({ title, value, icon, color }) => (
@@ -40,7 +39,6 @@ const ActivityRow = ({ activity }) => (
 );
 
 const Dashboard = () => {
-  const navigate = useNavigate();
   const [darkMode, setDarkMode] = useState(() => localStorage.getItem('darkMode') === 'true' || false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');

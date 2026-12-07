@@ -6,7 +6,7 @@ import { trackEvent } from '../lib/analytics'
 
 export const timelines = ['Ready to start', 'Next 1–3 months', '3–6 months', 'Exploring options']
 
-function buildInitialForm(defaultReason, showWebsite) {
+function buildInitialForm(defaultReason) {
   return {
     name: '',
     email: '',
@@ -29,7 +29,7 @@ export default function LeadForm({
   submitLabel = 'Prepare enquiry',
   trackingName = 'enquiry_prepared',
 }) {
-  const [form, setForm] = useState(() => buildInitialForm(defaultReason, showWebsite))
+  const [form, setForm] = useState(() => buildInitialForm(defaultReason))
   const [errors, setErrors] = useState({})
   const [prepared, setPrepared] = useState(false)
 
@@ -94,7 +94,7 @@ export default function LeadForm({
             className="btn btn-outline"
             onClick={() => {
               setPrepared(false)
-              setForm(buildInitialForm(defaultReason, showWebsite))
+              setForm(buildInitialForm(defaultReason))
             }}
           >
             Edit the message
