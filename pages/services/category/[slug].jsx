@@ -149,17 +149,36 @@ export async function getStaticPaths() {
   }
 }
 
+// Only the fields this page renders are serialised. Full service records carry
+// the category process, merged FAQs, deliverables and overview text, which the
+// category listing never shows and which bloated the props payload past 128 kB.
+function toServiceCardProps(service) {
+  const { slug, title, tagline, tone, icon, category, categoryShort, timeline } = service
+  return { slug, title, tagline, tone, icon, category, categoryShort, timeline }
+}
+
 export async function getStaticProps({ params }) {
   const category = getCategory(params.slug)
   if (!category) return { notFound: true }
 
   const group = servicesByCategory.find((item) => item.slug === category.slug)
-  const otherCategories = serviceCategories.filter((item) => item.slug !== category.slug)
+  const otherCategories = serviceCategories
+    .filter((item) => item.slug !== category.slug)
+    .map(({ slug, shortTitle }) => ({ slug, shortTitle }))
 
   return {
     props: {
-      category,
-      services: group ? group.services : [],
+      category: {
+        title: category.title,
+        shortTitle: category.shortTitle,
+        description: category.description,
+        tagline: category.tagline,
+        tone: category.tone,
+        icon: category.icon,
+        process: category.process,
+        faqs: category.faqs,
+      },
+      services: (group ? group.services : []).map(toServiceCardProps),
       otherCategories,
     },
   }
