@@ -11,3 +11,18 @@
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# Serve the Google Search Console verification file from a non-.html asset.
+# The Next.js runtime sends .html requests to the server handler (which returns
+# the site's 404 page) and Netlify's pretty-URL normalisation can also rewrite
+# them. A forced 200 rewrite is evaluated by Netlify before the function runs,
+# so the verification URL always returns the file content with a 200 status.
+[[redirects]]
+  from = "/google1ab7400cf65ca469.html"
+  to = "/google-verification-1ab7400cf65ca469.txt"
+  status = 200
+  force = true
+
+# Also disable pretty URLs so .html public files are served as-is.
+[build.processing.html]
+  pretty_urls = false

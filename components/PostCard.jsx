@@ -1,13 +1,24 @@
 import Link from 'next/link'
 import { ArrowUpRight } from 'lucide-react'
+import CoverImage from './CoverImage'
 import { formatDate } from '../lib/format'
+import { postImage } from '../data/images'
 import { tone as getTone } from './tones'
 
 export default function PostCard({ post, featured = false, className = '', basePath = '/articles' }) {
   const t = getTone(post.tone)
+  const image = postImage(post.slug)
   return (
     <article className={`group ${className}`}>
       <Link href={`${basePath}/${post.slug}`} className="flex h-full flex-col">
+        <CoverImage
+          src={image.src}
+          alt={image.alt}
+          tone={post.tone}
+          className="mb-5 aspect-[16/10] rounded-2xl"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
+
         <div className="flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em]">
           <span className={`rounded-full border px-2.5 py-1 ${t.badge}`}>{post.category}</span>
           <span className="text-muted">{post.readTime}</span>

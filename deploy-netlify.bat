@@ -35,7 +35,7 @@ if errorlevel 1 goto deploy_failed
 echo.
 echo Live checks:
 curl -s -o nul -w "home page: %%{http_code}\n" https://cedarclick.netlify.app/
-curl -s -o nul -w "verification file: %%{http_code}\n" https://cedarclick.netlify.app/google1ab7400cf65ca469.html
+curl -s -w "\nverification file: %%{http_code}\n\n" https://cedarclick.netlify.app/google1ab7400cf65ca469.html
 curl -s -o nul -w "robots.txt: %%{http_code}\n" https://cedarclick.netlify.app/robots.txt
 curl -s -o nul -w "sitemap.xml: %%{http_code}\n" https://cedarclick.netlify.app/sitemap.xml
 goto end

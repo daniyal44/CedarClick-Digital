@@ -6,7 +6,11 @@ export default function ProjectCard({ project, className = '' }) {
   return (
     <article className={`group overflow-hidden rounded-3xl border border-line bg-white p-2.5 transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift ${className}`}>
       <Link href={`/work/${project.slug}`} className="block">
-        <ProjectVisual project={project} className="aspect-[4/3] rounded-[1.4rem]" />
+        <ProjectVisual
+          project={project}
+          className="aspect-[4/3] rounded-[1.4rem]"
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+        />
         <div className="px-3 pb-4 pt-6 sm:px-4">
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">
             <span className="text-brand-600">{project.category}</span>
