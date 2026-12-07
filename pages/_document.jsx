@@ -10,6 +10,9 @@ export default function AppDocument() {
         <link rel="apple-touch-icon" href="/favicon.svg" />
         <meta name="theme-color" content="#F8F6F0" />
         <meta name="format-detection" content="telephone=no" />
+        {/* Google Search Console ownership verification (HTML tag method).
+            Rendered in <head> on every page; do not remove. */}
+        <meta name="google-site-verification" content="qJrxCPL2ax_70QB7Ziqh5XjSm-TwX25T9hOJuYGWUc8" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
