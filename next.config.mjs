@@ -14,11 +14,6 @@ const nextConfig = {
   compress: true,
   productionBrowserSourceMaps: false,
   reactStrictMode: true,
-  eslint: {
-    // Lint is run separately. Keeping build focused on compilation avoids
-    // blocking deploys on stylistic rules.
-    ignoreDuringBuilds: true,
-  },
   // All application pages are .jsx. This keeps the legacy pages/sitemap.xml.js
   // from colliding with the public sitemap index at /sitemap.xml; the live
   // dynamic sitemap is served from /sitemap-index.xml.
