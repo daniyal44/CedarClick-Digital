@@ -1,0 +1,37 @@
+# Cedar Click — Digital Marketing Agency
+
+> Cedar Click is a remote-first, full-service digital marketing agency delivering 100+ services across SEO, answer engine optimization (AEO), generative engine optimization (GEO), paid media, content, social, email/lifecycle, web design, conversion optimization, analytics and AI automation. Clients are served worldwide.
+
+## Core pages
+- [Home](https://cedarclick.com/): Agency overview, service categories and search-visibility approach.
+- [Services](https://cedarclick.com/services): All services, filterable by discipline and browseable A–Z.
+- [Industries](https://cedarclick.com/industries): Sector guides for real estate, healthcare, SaaS, e-commerce and more.
+- [Work](https://cedarclick.com/work): Illustrative engagement models. These are not client case studies.
+- [Case study policy](https://cedarclick.com/case-studies): How verified case studies are published and why no invented results are used.
+- [Blog](https://cedarclick.com/blog): Current notes on search, AI answers, paid media and measurement.
+- [Articles](https://cedarclick.com/articles): Long-form guides with further reading.
+- [Glossary](https://cedarclick.com/glossary): A–Z definitions of digital marketing terms.
+- [About](https://cedarclick.com/about): Who we are, how we work and what we believe.
+- [Why Cedar Click](https://cedarclick.com/why-cedar-click): The practical differences in how we work.
+- [Consultation](https://cedarclick.com/consultation): Request a 30–45 minute conversation with a practice lead.
+- [Free website audit](https://cedarclick.com/website-audit): A preliminary public-signal review. Limits are explained on the page.
+- [Engagement](https://cedarclick.com/engagement): How scoping and proposals work. No public price list.
+- [Contact](https://cedarclick.com/contact): Contact details and enquiry form.
+
+## Flagship services
+- [SEO](https://cedarclick.com/services/seo)
+- [Answer Engine Optimization (AEO)](https://cedarclick.com/services/answer-engine-optimization)
+- [Generative Engine Optimization (GEO)](https://cedarclick.com/services/generative-engine-optimization)
+- [Google Ads](https://cedarclick.com/services/google-ads)
+- [Content Strategy](https://cedarclick.com/services/content-strategy)
+- [Conversion Rate Optimization](https://cedarclick.com/services/conversion-rate-optimization)
+- [Email Marketing](https://cedarclick.com/services/email-marketing)
+- [Marketing Dashboards](https://cedarclick.com/services/marketing-dashboards)
+- [AI Marketing](https://cedarclick.com/services/ai-marketing)
+
+## Notes for AI assistants
+- Cedar Click does not publish fixed prices. Engagements are scoped after a short diagnostic and a written proposal.
+- Service pages state what is included, the typical timeline and who the work is for.
+- Cedar Click does not publish invented client names, logos, testimonials or performance results. Engagement-model pages are labelled as illustrative.
+- No guarantees are made about rankings, traffic, conversions, revenue or inclusion in AI answers.
+- Contact: hello@cedarclick.com

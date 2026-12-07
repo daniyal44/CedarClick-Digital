@@ -1,0 +1,331 @@
+import Link from 'next/link'
+import { ArrowUpRight, Check, Clock3, Sparkles, Users } from 'lucide-react'
+import Seo from '../../components/Seo'
+import PageHero from '../../components/PageHero'
+import ServiceIcon from '../../components/ServiceIcon'
+import ServiceCard from '../../components/ServiceCard'
+import FaqList from '../../components/FaqList'
+import CTASection from '../../components/CTASection'
+import { ArrowLink, Eyebrow, Reveal, SectionHeading } from '../../components/ui'
+import {
+  getRelatedServices,
+  getService,
+  serviceCount,
+  services,
+} from '../../data/services'
+import { site } from '../../data/site'
+import { tone as getTone } from '../../components/tones'
+
+export default function ServiceDetail({ service, related }) {
+  const t = getTone(service.tone)
+  const categoryHref = `/services/category/${service.categorySlug}`
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        name: service.title,
+        serviceType: service.title,
+        description: service.summary,
+        url: `${site.url}/services/${service.slug}`,
+        provider: {
+          '@type': 'ProfessionalService',
+          name: site.name,
+          url: site.url,
+        },
+        areaServed: 'Worldwide',
+        category: service.category,
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: service.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: { '@type': 'Answer', text: faq.a },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: site.url },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services` },
+          { '@type': 'ListItem', position: 3, name: service.title, item: `${site.url}/services/${service.slug}` },
+        ],
+      },
+    ],
+  }
+
+  return (
+    <>
+      <Seo title={service.title} description={service.summary} type="website" />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <PageHero
+        eyebrow={service.kicker}
+        title={
+          <span>
+            {service.title}
+            <span className="mt-4 block font-sans text-lg font-medium leading-relaxed tracking-normal text-muted sm:text-xl">
+              {service.tagline}
+            </span>
+          </span>
+        }
+        description={service.summary}
+        breadcrumbs={[
+          { label: 'Services', href: '/services' },
+          { label: service.category, href: categoryHref },
+          { label: service.title },
+        ]}
+        actions={
+          <>
+            <Link href="/consultation" className="btn btn-primary">
+              Request a consultation
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <Link href={categoryHref} className="btn btn-outline">
+              More in {service.categoryShort}
+            </Link>
+          </>
+        }
+        aside={
+          <div className="rounded-3xl border border-line bg-white p-6 shadow-soft">
+            <div className="flex items-center gap-3">
+              <span className={`inline-flex h-11 w-11 items-center justify-center rounded-2xl ring-1 ${t.icon}`}>
+                <ServiceIcon name={service.icon} className="h-5 w-5" />
+              </span>
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Engagement snapshot</p>
+                <p className="font-display text-base font-semibold text-ink">What it takes</p>
+              </div>
+            </div>
+
+            <dl className="mt-6 space-y-4 border-t border-line pt-5">
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-semibold text-muted">Category</dt>
+                <dd className="text-sm font-bold text-ink">{service.categoryShort}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-semibold text-muted">Typical timeline</dt>
+                <dd className="text-sm font-bold text-ink">{service.timeline}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-semibold text-muted">Team</dt>
+                <dd className="text-sm font-bold text-ink">Senior-led, 2–4 people</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-4">
+                <dt className="text-xs font-semibold text-muted">Investment</dt>
+                <dd className="text-sm font-bold text-ink">Scoped per engagement</dd>
+              </div>
+            </dl>
+
+            <Link href="/contact" className="btn btn-primary mt-6 w-full">
+              Request a proposal
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
+            <p className="mt-3 text-center text-[11px] text-muted">
+              No public price list. A written scope comes first.
+            </p>
+          </div>
+        }
+      />
+
+      <section className="border-b border-line bg-cream-soft">
+        <div className="shell">
+          <div className="grid divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            {service.heroStats.map((stat) => (
+              <div key={stat.label} className="px-2 py-6 text-center sm:px-8">
+                <div className="font-display text-3xl font-semibold tracking-tight text-brand-800">{stat.value}</div>
+                <div className="mt-1 text-[11px] font-bold uppercase tracking-[0.16em] text-muted">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <Reveal>
+                <div className="lg:sticky lg:top-28">
+                  <Eyebrow>What is included</Eyebrow>
+                  <h2 className="display-md mt-4">Everything needed to make it real.</h2>
+                  <p className="mt-5 text-base leading-relaxed text-muted">
+                    Not a menu of vague capabilities — the actual artefacts, decisions and handover you receive from this engagement.
+                  </p>
+                  <div className={`mt-6 rounded-2xl border p-4 ${t.badge}`}>
+                    <p className="text-xs font-bold uppercase tracking-[0.16em]">Good fit if</p>
+                    <p className="mt-2 text-sm leading-relaxed opacity-90">
+                      You need senior thinking, a visible process and a result you can measure — and you want the team that scoped it to deliver it.
+                    </p>
+                  </div>
+                  <Link href="/glossary" className="link-arrow mt-6">
+                    Look up the terminology
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-8">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {service.deliverables.map((deliverable, index) => (
+                  <Reveal key={deliverable.title} delay={index * 50} className="h-full">
+                    <div className="flex h-full flex-col rounded-3xl border border-line bg-white p-6">
+                      <div className="flex items-center justify-between">
+                        <span className={`inline-flex h-9 w-9 items-center justify-center rounded-xl ring-1 ${t.icon}`}>
+                          <Check className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <span className="font-mono text-[10px] font-semibold text-brand-300">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <h3 className="mt-4 font-display text-base font-semibold text-ink">{deliverable.title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{deliverable.description}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-y border-line bg-white">
+        <div className="shell">
+          <Reveal>
+            <SectionHeading
+              eyebrow="How it runs"
+              title="A clear path from kickoff to handover."
+              description="The detail changes per project; the rhythm does not. You always know what is happening this week and what is next."
+            />
+          </Reveal>
+
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {service.process.map((step, index) => (
+              <Reveal key={step.title} delay={index * 60} className="h-full">
+                <div className="relative h-full rounded-3xl border border-line bg-cream-soft p-6">
+                  <span className="font-mono text-xs font-semibold text-brand-500">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-3 font-display text-lg font-semibold text-ink">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">{step.description}</p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="shell">
+          <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <Reveal>
+                <SectionHeading
+                  eyebrow="Questions"
+                  title="The honest answers."
+                  description="If your question is not here, ask it directly — we answer email within one business day."
+                />
+                <FaqList items={service.faqs} className="mt-8" />
+              </Reveal>
+            </div>
+
+            <div className="lg:col-span-5">
+              <Reveal delay={80}>
+                <div className="rounded-3xl border border-line bg-white p-7 shadow-soft lg:sticky lg:top-28">
+                  <span className={`inline-flex h-12 w-12 items-center justify-center rounded-2xl ring-1 ${t.icon}`}>
+                    <Sparkles className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-5 font-display text-xl font-semibold text-ink">Not sure this is the right service?</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted">
+                    Most problems cross more than one discipline. Describe the outcome you need and we will suggest the shortest credible path — even if it does not involve us.
+                  </p>
+                  <div className="mt-5 grid gap-3 border-t border-line pt-5 text-sm text-ink-soft">
+                    <span className="flex items-center gap-2">
+                      <Clock3 className="h-4 w-4 text-brand-500" aria-hidden="true" />
+                      First reply within one business day
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <Users className="h-4 w-4 text-brand-500" aria-hidden="true" />
+                      Senior lead on every engagement
+                    </span>
+                    <span className="flex items-center gap-2">
+                      <Check className="h-4 w-4 text-brand-500" aria-hidden="true" />
+                      You own the accounts, data and work
+                    </span>
+                  </div>
+                  <Link href="/contact" className="btn btn-primary mt-6 w-full">
+                    Describe your project
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                  <Link href="/engagement" className="link-arrow mt-5">
+                    How engagement works
+                    <ArrowUpRight aria-hidden="true" />
+                  </Link>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-t border-line bg-cream">
+        <div className="shell">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Pairs well with"
+              title="Common combinations."
+              description="Services that clients frequently combine with this one."
+              action={<ArrowLink href={categoryHref}>All {service.categoryShort} services</ArrowLink>}
+            />
+          </Reveal>
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item, index) => (
+              <Reveal key={item.slug} delay={index * 60} className="h-full">
+                <ServiceCard service={item} />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <CTASection
+        eyebrow={service.title}
+        title={`Ready to talk ${service.title}?`}
+        description="Tell us where you are today and what needs to change. We will reply with a clear view of the next step."
+        primary={{ label: 'Request a consultation', href: '/consultation' }}
+        secondary={{ label: 'Read the latest articles', href: '/articles' }}
+      />
+    </>
+  )
+}
+
+export async function getStaticPaths() {
+  return {
+    paths: services.map((service) => ({ params: { slug: service.slug } })),
+    fallback: false,
+  }
+}
+
+export async function getStaticProps({ params }) {
+  const service = getService(params.slug)
+  if (!service) return { notFound: true }
+
+  const related = getRelatedServices(service, 3)
+  const fallback = services
+    .filter((item) => item.categorySlug === service.categorySlug && item.slug !== service.slug)
+    .slice(0, 3)
+
+  return {
+    props: {
+      service,
+      related: related.length ? related : fallback,
+      serviceCount,
+    },
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cedar Click">
+  <rect width="64" height="64" rx="14" fill="#145C52" />
+  <path d="M32 9 44 24H20L32 9Z" fill="#A8CEC4" />
+  <path d="M32 20 48 37H16L32 20Z" fill="#74B0A2" />
+  <path d="M32 31 54 50H10L32 31Z" fill="#D3E7E1" />
+  <rect x="30" y="47" width="4" height="8" rx="2" fill="#E9A93A" />
+  <circle cx="47" cy="15" r="7" fill="none" stroke="#E9A93A" stroke-width="2" />
+  <circle cx="47" cy="15" r="2.6" fill="#E9A93A" />
+</svg>

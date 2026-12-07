@@ -1,0 +1,411 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Cedar Click — global design system
+   Brand palette: deep cedar green, signal amber, coral and blue accents on a
+   warm paper background, with a cedar tree + click-ring identity mark.
+   ========================================================================== */
+
+@layer base {
+  :root {
+    --brand: #145c52;
+    --brand-deep: #0b2c28;
+    --amber: #e9a93a;
+    --coral: #d9573f;
+    --blue: #2f6fbf;
+    --paper: #f8f6f0;
+    --paper-deep: #efeae0;
+    --ink: #12201d;
+    --muted: #5d6b67;
+    --line: #e4dfd3;
+  }
+
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-semibold text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    @apply transition-colors duration-200;
+  }
+
+  ::selection {
+    @apply bg-brand text-white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 3px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  /* Prevent iOS zoom on form focus. */
+  @media (max-width: 640px) {
+    input,
+    textarea,
+    select {
+      font-size: 16px;
+    }
+  }
+}
+
+@layer components {
+  /* ---- Layout ---------------------------------------------------------- */
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8 lg:px-10;
+  }
+
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .section-tight {
+    @apply py-14 sm:py-16 lg:py-20;
+  }
+
+  /* ---- Type ------------------------------------------------------------ */
+  .display-xl {
+    @apply font-display text-[2.85rem] font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-[5.1rem];
+  }
+
+  .display-lg {
+    @apply font-display text-4xl font-semibold leading-[1.04] tracking-[-0.035em] sm:text-5xl lg:text-6xl;
+  }
+
+  .display-md {
+    @apply font-display text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[2.9rem];
+  }
+
+  .display-sm {
+    @apply font-display text-2xl font-semibold leading-tight tracking-[-0.02em] sm:text-3xl;
+  }
+
+  .lede {
+    @apply text-base leading-relaxed text-muted sm:text-lg;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 font-sans text-[11px] font-bold uppercase tracking-[0.2em] text-brand-600;
+  }
+
+  .eyebrow-line {
+    @apply h-px w-7 bg-amber-400;
+  }
+
+  .eyebrow-light {
+    @apply text-brand-200;
+  }
+
+  .eyebrow-light .eyebrow-line {
+    @apply bg-amber-300;
+  }
+
+  .accent-underline {
+    background-image: linear-gradient(transparent 64%, rgba(233, 169, 58, 0.45) 64%, rgba(233, 169, 58, 0.45) 92%, transparent 92%);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+  }
+
+  .accent-italic {
+    @apply font-normal italic;
+    color: var(--brand);
+  }
+
+  /* ---- Buttons --------------------------------------------------------- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold leading-none transition-all duration-300 ease-smooth disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn svg {
+    @apply h-4 w-4 shrink-0;
+  }
+
+  .btn-sm {
+    @apply px-5 py-2.5 text-[13px];
+  }
+
+  .btn-lg {
+    @apply px-7 py-4 text-[15px];
+  }
+
+  .btn-primary {
+    @apply bg-brand text-white shadow-soft hover:-translate-y-0.5 hover:bg-brand-700 hover:shadow-lift;
+  }
+
+  .btn-amber {
+    @apply bg-amber-400 text-brand-950 shadow-soft hover:-translate-y-0.5 hover:bg-amber-300 hover:shadow-lift;
+  }
+
+  .btn-outline {
+    @apply border border-ink/15 bg-transparent text-ink hover:-translate-y-0.5 hover:border-brand hover:bg-white hover:text-brand-700;
+  }
+
+  .btn-light {
+    @apply bg-white text-brand-800 shadow-soft hover:-translate-y-0.5 hover:bg-cream hover:shadow-lift;
+  }
+
+  .btn-ghost {
+    @apply bg-transparent text-ink hover:bg-ink/5;
+  }
+
+  .btn-ghost-light {
+    @apply border border-white/20 bg-white/5 text-white hover:border-white/40 hover:bg-white/10;
+  }
+
+  .link-arrow {
+    @apply inline-flex items-center gap-2 text-sm font-bold text-brand-700 transition-colors hover:text-brand-900;
+  }
+
+  .link-arrow svg {
+    @apply h-4 w-4 transition-transform duration-300 ease-smooth;
+  }
+
+  .link-arrow:hover svg {
+    transform: translate(2px, -2px);
+  }
+
+  /* ---- Surfaces -------------------------------------------------------- */
+  .card {
+    @apply rounded-3xl border border-line bg-white;
+  }
+
+  .card-hover {
+    @apply transition-all duration-300 ease-smooth hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift;
+  }
+
+  .card-soft {
+    @apply rounded-3xl border border-line/80 bg-cream-soft;
+  }
+
+  .panel-dark {
+    @apply relative overflow-hidden rounded-4xl bg-brand-950 text-cream;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-cream-soft px-3 py-1.5 text-xs font-semibold text-ink-soft;
+  }
+
+  .chip-light {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-brand-100;
+  }
+
+  .divider {
+    @apply h-px w-full bg-line;
+  }
+
+  /* ---- Forms ----------------------------------------------------------- */
+  .field-label {
+    @apply mb-2 block text-[13px] font-bold text-ink;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-sm text-ink shadow-insetline outline-none transition placeholder:text-muted/60 focus:border-brand-400 focus:ring-4 focus:ring-brand-100;
+  }
+
+  .field-error {
+    @apply border-coral-400 focus:border-coral-500 focus:ring-coral-100;
+  }
+
+  .error-text {
+    @apply mt-1.5 text-xs font-semibold text-coral-600;
+  }
+
+  /* ---- Header / footer ------------------------------------------------- */
+  .nav-link {
+    @apply relative inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-ink-soft transition-colors hover:text-brand-700;
+  }
+
+  .nav-link-active {
+    @apply text-brand-700;
+  }
+
+  .nav-link-active::after {
+    content: '';
+    @apply absolute inset-x-3 -bottom-0.5 h-0.5 rounded-full bg-amber-400;
+  }
+
+  .footer-link {
+    @apply text-sm text-brand-100/70 transition-colors hover:text-white;
+  }
+
+  /* ---- Long-form content ---------------------------------------------- */
+  .prose-article {
+    @apply text-[15px] leading-7 text-ink-soft sm:text-base sm:leading-8;
+  }
+
+  .prose-article h2 {
+    @apply mb-4 mt-12 text-2xl font-semibold tracking-tight text-ink sm:text-3xl;
+  }
+
+  .prose-article h3 {
+    @apply mb-3 mt-9 text-xl font-semibold text-ink;
+  }
+
+  .prose-article p {
+    @apply mb-5;
+  }
+
+  .prose-article ul,
+  .prose-article ol {
+    @apply mb-6 space-y-2.5 pl-5;
+  }
+
+  .prose-article ul {
+    @apply list-disc;
+  }
+
+  .prose-article ol {
+    @apply list-decimal;
+  }
+
+  .prose-article li::marker {
+    @apply text-brand-400;
+  }
+
+  .prose-article a {
+    @apply font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-500;
+  }
+
+  .prose-article strong {
+    @apply font-bold text-ink;
+  }
+
+  .prose-article blockquote {
+    @apply my-8 rounded-r-2xl border-l-4 border-amber-400 bg-cream-deep/60 px-6 py-4 font-display text-lg italic text-brand-800;
+  }
+
+  /* ---- Decorative ------------------------------------------------------ */
+  .dot-grid {
+    background-image: radial-gradient(rgba(20, 92, 82, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .line-grid {
+    background-image:
+      linear-gradient(to right, rgba(20, 92, 82, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20, 92, 82, 0.06) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+
+  .paper-texture {
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(233, 169, 58, 0.08), transparent 30%),
+      radial-gradient(circle at 85% 0%, rgba(47, 111, 191, 0.07), transparent 32%);
+  }
+
+  .text-gradient-brand {
+    @apply bg-gradient-to-r from-brand-700 via-brand-500 to-skybrand-500 bg-clip-text text-transparent;
+  }
+
+  .ring-brand-soft {
+    @apply ring-1 ring-brand-100;
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ---- Scroll reveal --------------------------------------------------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer utilities {
+  .text-wrap-balance {
+    text-wrap: balance;
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+
+  .marquee-track {
+    animation: marquee 38s linear infinite;
+  }
+
+  .marquee-mask:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

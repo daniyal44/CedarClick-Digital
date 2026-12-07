@@ -1,0 +1,66 @@
+export const tones = {
+  brand: {
+    icon: 'bg-brand-50 text-brand-700 ring-brand-100',
+    badge: 'bg-brand-50 text-brand-700 border-brand-100',
+    text: 'text-brand-700',
+    solid: 'bg-brand-600 text-white',
+    soft: 'bg-brand-50',
+    border: 'border-brand-100',
+    gradient: 'from-brand-600 to-brand-400',
+    dot: 'bg-brand-500',
+  },
+  amber: {
+    icon: 'bg-amber-50 text-amber-700 ring-amber-200',
+    badge: 'bg-amber-50 text-amber-800 border-amber-200',
+    text: 'text-amber-700',
+    solid: 'bg-amber-400 text-brand-950',
+    soft: 'bg-amber-50',
+    border: 'border-amber-200',
+    gradient: 'from-amber-400 to-amber-200',
+    dot: 'bg-amber-400',
+  },
+  coral: {
+    icon: 'bg-coral-50 text-coral-600 ring-coral-200',
+    badge: 'bg-coral-50 text-coral-700 border-coral-200',
+    text: 'text-coral-600',
+    solid: 'bg-coral-600 text-white',
+    soft: 'bg-coral-50',
+    border: 'border-coral-200',
+    gradient: 'from-coral-500 to-coral-300',
+    dot: 'bg-coral-500',
+  },
+  sky: {
+    icon: 'bg-skybrand-50 text-skybrand-600 ring-skybrand-200',
+    badge: 'bg-skybrand-50 text-skybrand-700 border-skybrand-200',
+    text: 'text-skybrand-600',
+    solid: 'bg-skybrand-600 text-white',
+    soft: 'bg-skybrand-50',
+    border: 'border-skybrand-200',
+    gradient: 'from-skybrand-600 to-skybrand-400',
+    dot: 'bg-skybrand-500',
+  },
+  violet: {
+    icon: 'bg-violet-50 text-violet-700 ring-violet-200',
+    badge: 'bg-violet-50 text-violet-700 border-violet-200',
+    text: 'text-violet-700',
+    solid: 'bg-violet-600 text-white',
+    soft: 'bg-violet-50',
+    border: 'border-violet-200',
+    gradient: 'from-violet-600 to-violet-400',
+    dot: 'bg-violet-500',
+  },
+  emerald: {
+    icon: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+    badge: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    text: 'text-emerald-700',
+    solid: 'bg-emerald-600 text-white',
+    soft: 'bg-emerald-50',
+    border: 'border-emerald-200',
+    gradient: 'from-emerald-600 to-emerald-300',
+    dot: 'bg-emerald-500',
+  },
+}
+
+export function tone(name) {
+  return tones[name] || tones.brand
+}
