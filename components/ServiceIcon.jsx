@@ -200,7 +200,42 @@ const iconMap = {
   zap: Zap,
 }
 
-export default function ServiceIcon({ name, className = 'h-5 w-5', strokeWidth = 1.7 }) {
+/**
+ * ServiceIcon - Icon component with optional color tint and hover support
+ * Usage: <ServiceIcon name="search" className="h-5 w-5" />
+ * Tinted: <ServiceIcon name="search" className="text-brand-600" />
+ * Hover: <ServiceIcon name="search" className="h-5 w-5 hover:text-brand-700 transition-colors" />
+ */
+export default function ServiceIcon({ name, className = 'h-5 w-5', strokeWidth = 1.7, color, style }) {
   const Icon = iconMap[name] || Sparkles
-  return <Icon className={className} strokeWidth={strokeWidth} aria-hidden="true" />
+  const baseProps = { className: `h-5 w-5 ${className}`, strokeWidth, ariaHidden: true, ...style }
+  const tintedProps = color ? { className: `${className} ${color}` } : null
+  return (
+    <Icon {...baseProps} {...tintedProps} />
+  )
 }
+
+/**
+ * IconHover - wrapper for icon hover glow effect
+ * Usage: <IconHover><ServiceIcon name="search" /></IconHover>
+ */
+export function IconHover({ children, className = '', ...props }) {
+  return (
+    <span className={`inline-block transition-shadow duration-200 hover:shadow-glow ${className}`} {...props}>
+      {children}
+    </span>
+  )
+}
+
+/**
+ * GlowRing - adds a subtle glow ring around icons
+ * Usage: <GlowRing><ServiceIcon name="search" /></GlowRing>
+ */
+export function GlowRing({ children, className = '', ...props }) {
+  return (
+    <span className={`inline-block ring-2 ring-brand-500/20 ring-offset-2 ${className}`} {...props}>
+      {children}
+    </span>
+  )
+}
+

@@ -40,8 +40,7 @@ export default function CTASection({
                   className="btn btn-amber btn-lg"
                   onClick={() => trackEvent('cta_click', { placement: 'cta_section', label: primary.label })}
                 >
-                  {primary.label}
-                  <ArrowUpRight aria-hidden="true" />
+                  <span className="flex items-center gap-2">{primary.label}<ArrowUpRight className="h-4 w-4 text-white" aria-hidden="true" /></span>
                 </Link>
                 {secondary ? (
                   <Link
@@ -49,7 +48,7 @@ export default function CTASection({
                     className="btn btn-ghost-light btn-lg"
                     onClick={() => trackEvent('cta_click', { placement: 'cta_section_secondary', label: secondary.label })}
                   >
-                    {secondary.label}
+                    <span className="flex items-center gap-2">{secondary.label}<ArrowUpRight className="h-4 w-4 text-amber-800" aria-hidden="true" /></span>
                   </Link>
                 ) : null}
               </div>

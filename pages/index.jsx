@@ -100,10 +100,11 @@ export default function Home() {
                 <span className="text-brand-700">SEO · AEO · GEO</span>
               </div>
 
-              <h1 className="display-xl mt-6">
+              <h1 className="display-xl mt-6 relative inline-block">
                 Digital marketing
                 <br className="hidden sm:block" /> that{' '}
                 <span className="accent-underline">clicks</span>.
+                <span className="absolute top-1/2 -right-6 text-amber-400 text-xs font-bold opacity-60 transform -translate-y-1/2"></span>
               </h1>
 
               <p className="lede mt-6 max-w-xl">
@@ -201,8 +202,8 @@ export default function Home() {
                     href={`/services/category/${category.slug}`}
                     className="group flex h-full gap-4 rounded-3xl border border-line bg-cream-soft p-5 transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:bg-white hover:shadow-lift"
                   >
-                    <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 ${t.icon}`}>
-                      <ServiceIcon name={category.icon} className="h-5 w-5" />
+                    <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 ${t.icon} transition-colors hover:ring-2 hover:ring-brand-500/20`}>
+                      <GlowRing><ServiceIcon name={category.icon} className="h-5 w-5 text-brand-600" /></GlowRing>
                     </span>
                     <span className="min-w-0">
                       <span className="flex items-center gap-2">

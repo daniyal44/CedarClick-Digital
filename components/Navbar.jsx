@@ -115,14 +115,15 @@ export default function Navbar() {
                         <div className="grid grid-cols-3 gap-1">
                           {servicesByCategory.map((category) => {
                             const t = tone(category.tone)
+                            const iconClass = `inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${t.icon} opacity-80 transition-opacity hover:opacity-100`
                             return (
                               <Link
                                 key={category.slug}
                                 href={`/services/category/${category.slug}`}
                                 className="group flex items-start gap-3 rounded-2xl px-3 py-3 transition-colors hover:bg-cream"
                               >
-                                <span className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 ${t.icon}`}>
-                                  <ServiceIcon name={category.icon} className="h-4 w-4" />
+                                <span className={iconClass}>
+                                  <ServiceIcon name={category.icon} className="h-4 w-4 text-brand-600" />
                                 </span>
                                 <span>
                                   <span className="block text-[13px] font-bold text-ink group-hover:text-brand-700">
