@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/router'
 import { ArrowUpRight, ShieldCheck } from 'lucide-react'
 import Seo from '../../components/Seo'
 import PageHero from '../../components/PageHero'
@@ -11,7 +12,18 @@ import { projectCategories, projects } from '../../data/projects'
 const categories = ['All', ...projectCategories]
 
 export default function WorkPage() {
+  const router = useRouter()
   const [active, setActive] = useState('All')
+
+  useEffect(() => {
+    const category = router.query.category
+    if (typeof category === 'string' && projectCategories.includes(category)) {
+      setActive(category)
+    } else if (!category) {
+      setActive('All')
+    }
+  }, [router.query.category])
+
   const filtered = useMemo(
     () => (active === 'All' ? projects : projects.filter((project) => project.category === active)),
     [active]
