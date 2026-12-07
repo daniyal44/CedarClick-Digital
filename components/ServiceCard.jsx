@@ -1,4 +1,4 @@
-import { ArrowUpRight, ViewMoreIcon } from 'lucide-react'
+import { ArrowUpRight, ArrowDownRight } from 'lucide-react'
 import Link from 'next/link'
 import ServiceIcon from './ServiceIcon'
 import { tone as getTone } from './tones'
@@ -32,8 +32,8 @@ export default function ServiceCard({ service, className = '' }) {
         <span className={`font-bold uppercase tracking-[0.12em] ${t.text}`}>{service.categoryShort || service.category}</span>
         <span className="font-semibold text-muted">{service.timeline}</span>
       </div>
-      <div className="mt-4 flex items-center gap-2 text-sm text-muted" style={{ opacity: 0, transition: 'opacity 200ms ease' }}">
-        <ViewMoreIcon name="arrow-down-right" className="h-4 w-4" aria-hidden="true" /> Learn more
+      <div className="mt-4 flex items-center gap-2 text-sm text-muted" style={{ opacity: 0, transition: "opacity 200ms ease" }}>
+        <ArrowDownRight className="h-4 w-4" aria-hidden="true" /> Learn more
       </div>
     </Link>
   )

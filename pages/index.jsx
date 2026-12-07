@@ -6,7 +6,7 @@ import LogoMarquee from '../components/LogoMarquee'
 import ServiceCard from '../components/ServiceCard'
 import ProjectCard from '../components/ProjectCard'
 import CTASection from '../components/CTASection'
-import ServiceIcon from '../components/ServiceIcon'
+import ServiceIcon, { GlowRing } from '../components/ServiceIcon'
 import { ArrowLink, Eyebrow, Reveal, SectionHeading, Stat } from '../components/ui'
 import {
   featuredServices,
