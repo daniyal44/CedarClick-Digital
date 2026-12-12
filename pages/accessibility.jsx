@@ -46,7 +46,7 @@ const sections = [
     id: 'feedback',
     title: 'Feedback and assistance',
     blocks: [
-      { type: 'p', text: 'If you encounter a barrier, email hello@cedarclick.com with the page address and a short description of the problem. We will acknowledge the message and aim to respond within five business days.' },
+      { type: 'p', text: 'If you encounter a barrier, email ItxMDK@proton.me with the page address and a short description of the problem. We will acknowledge the message and aim to respond within five business days.' },
       { type: 'p', text: 'If you need information in another format, tell us what would help and we will do our best to provide it.' },
     ],
   },

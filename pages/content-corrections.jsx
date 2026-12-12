@@ -12,7 +12,7 @@ const sections = [
     id: 'how-to-report',
     title: 'How to report a correction',
     blocks: [
-      { type: 'p', text: 'Email hello@cedarclick.com with the subject “Content correction”. Include the page address, the passage you believe is wrong, and a source or short explanation if you have one.' },
+      { type: 'p', text: 'Email ItxMDK@proton.me with the subject “Content correction”. Include the page address, the passage you believe is wrong, and a source or short explanation if you have one.' },
       { type: 'p', text: 'You do not need to be a client to report an error. We welcome specific, good-faith corrections.' },
     ],
   },
@@ -51,7 +51,7 @@ const sections = [
     id: 'contact',
     title: 'Contact',
     blocks: [
-      { type: 'p', text: 'Corrections: hello@cedarclick.com. Editorial questions: hello@cedarclick.com.' },
+      { type: 'p', text: 'Corrections: ItxMDK@proton.me. Editorial questions: ItxMDK@proton.me.' },
     ],
   },
 ]

@@ -35,7 +35,7 @@ export default function EditorialAuthorPage() {
             <p className="mt-3 text-sm leading-relaxed text-ink-soft">
               Questions, corrections or source suggestions are welcome. A member of the editorial team reviews every message.
             </p>
-            <a href="mailto:hello@cedarclick.com?subject=Editorial%20enquiry" className="btn btn-primary mt-5 w-full">
+            <a href="mailto:ItxMDK@proton.me?subject=Editorial%20enquiry" className="btn btn-primary mt-5 w-full">
               Email the editors
               <ArrowUpRight aria-hidden="true" />
             </a>
@@ -89,7 +89,7 @@ export default function EditorialAuthorPage() {
               align="center"
             />
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <a href="mailto:hello@cedarclick.com?subject=Content%20correction" className="btn btn-primary btn-lg">
+              <a href="mailto:ItxMDK@proton.me?subject=Content%20correction" className="btn btn-primary btn-lg">
                 Report a correction
                 <ArrowUpRight aria-hidden="true" />
               </a>

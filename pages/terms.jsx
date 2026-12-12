@@ -180,7 +180,7 @@ const sections = [
     blocks: [
       {
         type: 'p',
-        text: 'Questions about these terms can be sent to hello@cedarclick.com. We will respond within a reasonable period.',
+        text: 'Questions about these terms can be sent to ItxMDK@proton.me. We will respond within a reasonable period.',
       },
     ],
   },

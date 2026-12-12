@@ -50,7 +50,7 @@ const sections = [
     id: 'contact',
     title: 'Contact',
     blocks: [
-      { type: 'p', text: 'Questions about this disclaimer can be sent to hello@cedarclick.com.' },
+      { type: 'p', text: 'Questions about this disclaimer can be sent to ItxMDK@proton.me.' },
     ],
   },
 ]

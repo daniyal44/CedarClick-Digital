@@ -8,7 +8,7 @@ export const site = {
   url: 'https://cedarclick.netlify.app',
   // Contact details are intentionally centralised here. Replace the placeholders
   // with verified business details before launch.
-  email: 'hello@cedarclick.com',
+  email: 'ItxMDK@proton.me',
   phone: null,
   phoneHref: null,
   address: 'Remote-first · Worldwide',

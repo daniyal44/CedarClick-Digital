@@ -58,7 +58,7 @@ const sections = [
     id: 'contact',
     title: 'Contact',
     blocks: [
-      { type: 'p', text: 'Questions about cookies or privacy can be sent to hello@cedarclick.com. We will acknowledge the message and explain how we will handle it.' },
+      { type: 'p', text: 'Questions about cookies or privacy can be sent to ItxMDK@proton.me. We will acknowledge the message and explain how we will handle it.' },
     ],
   },
 ]

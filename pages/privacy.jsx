@@ -184,7 +184,7 @@ const sections = [
     blocks: [
       {
         type: 'p',
-        text: 'For any privacy question, request or complaint, contact us at hello@cedarclick.com. We will acknowledge your message and explain how we will handle it.',
+        text: 'For any privacy question, request or complaint, contact us at ItxMDK@proton.me. We will acknowledge your message and explain how we will handle it.',
       },
     ],
   },
